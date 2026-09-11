@@ -1,0 +1,29 @@
+{
+  "name": "ragnarok-report-generator",
+  "version": "1.0.0",
+  "description": "Ragnarøk JSON → PDF vulnerability assessment report generator",
+  "main": "generate-report.js",
+  "bin": {
+    "ragnarok-report": "./generate-report.js"
+  },
+  "scripts": {
+    "generate": "node generate-report.js",
+    "generate:sample": "node generate-report.js ./samples/sample_report.json ./output/security-assessment.pdf --html ./output/debug-report.html",
+    "postinstall": "npx playwright install chromium"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "ragnarok",
+    "security",
+    "pdf",
+    "vulnerability-report"
+  ],
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@fontsource/inter": "^5.2.5",
+    "nunjucks": "^3.2.4",
+    "playwright": "^1.51.0"
+  }
+}

@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Generated reports
+report-generator/output/*
+!report-generator/output/.gitkeep
+
+# OS / editor
+.DS_Store
+.AppleDouble
+.LSOverride
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs / caches
+*.log
+npm-debug.log*
+.npm
+.cache/
+tmp/
+temp/
+
+# Env / secrets
+.env
+.env.*
+!.env.example

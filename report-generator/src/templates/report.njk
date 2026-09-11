@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ report.metadata.brand }} — {{ report.metadata.documentTitle }}{% if report.metadata.domain %} — {{ report.metadata.domain }}{% endif %}</title>
+  <style>{{ css | safe }}</style>
+</head>
+<body>
+
+{# ========================= COVER ========================= #}
+<section class="cover" aria-label="Cover">
+  <div class="cover-brand">{{ report.metadata.brand }}</div>
+  <hr class="cover-rule" />
+
+  <div class="cover-kicker">{{ report.metadata.assessmentTypeLabel }}</div>
+  <h1 class="cover-title">{{ report.metadata.documentTitle }}</h1>
+
+  {% if report.metadata.domain %}
+  <div class="cover-domain">{{ report.metadata.domain }}</div>
+  {% endif %}
+
+  <div class="cover-meta">
+    {% if report.metadata.client %}
+    <div style="margin-bottom:3mm;">
+      <span class="label">Prepared for</span>
+      {{ report.metadata.client }}
+    </div>
+    {% endif %}
+    <div>
+      <span class="label">Assessment report</span>
+      {{ report.metadata.reportDateLabel }}
+    </div>
+    {% if report.metadata.scanDateLabel %}
+    <div style="margin-top:2mm;">
+      <span class="label">Scan date</span>
+      {{ report.metadata.scanDateLabel }}
+    </div>
+    {% else %}
+    <div style="margin-top:2mm;" class="tiny muted">
+      Report date is the generation date · scan timestamp not present in source
+    </div>
+    {% endif %}
+    {% if report.metadata.scanId %}
+    <div style="margin-top:2mm;">
+      <span class="label">Scan ID</span>
+      <span class="mono">{{ report.metadata.scanId }}</span>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="cover-stats">
+    <div class="cover-stat">
+      <div class="value">{{ report.kpis.total }}</div>
+      <div class="label">Findings</div>
+    </div>
+    {% if report.kpis.subdomains %}
+    <div class="cover-stat">
+      <div class="value">{{ report.kpis.subdomains }}</div>
+      <div class="label">Subdomains discovered</div>
+    </div>
+    {% endif %}
+    {% if report.kpis.darkWeb %}
+    <div class="cover-stat">
+      <div class="value">{{ report.kpis.darkWeb }}</div>
+      <div class="label">Dark-web exposures</div>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-confidential">Confidential</div>
+    <div class="cover-mark">{{ report.metadata.brand }} / Svalbard</div>
+  </div>
+</section>
+
+{# ========================= EXECUTIVE SUMMARY ========================= #}
+{% if report.sections.showExecutive %}
+<section class="section">
+  <h2 class="section-heading">Executive Summary</h2>
+  <hr class="section-rule" />
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="value">{{ report.kpis.total }}</div>
+      <div class="label">Findings</div>
+    </div>
+    <div class="kpi critical">
+      <div class="value">{{ report.kpis.critical }}</div>
+      <div class="label">Critical</div>
+    </div>
+    <div class="kpi high">
+      <div class="value">{{ report.kpis.high }}</div>
+      <div class="label">High</div>
+    </div>
+    <div class="kpi">
+      <div class="value">{{ report.kpis.other }}</div>
+      <div class="label">Other</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="panel">
+        <div class="panel-title">Severity distribution</div>
+        <div class="bar-list">
+          {% for row in report.charts.severity %}
+          <div class="bar-row">
+            <div class="name">{{ row.label }}</div>
+            <div class="bar-track">
+              <div class="bar-fill {{ row.key }}" style="width: {{ row.barWidth }}%;"></div>
+            </div>
+            <div class="count">{{ row.count }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      <p class="narrative">
+        This assessment identified <strong>{{ report.kpis.total }}</strong> findings
+        {% if report.metadata.domain %} against <strong class="mono">{{ report.metadata.domain }}</strong>{% endif %},
+        including <strong>{{ report.kpis.critical }}</strong> critical and
+        <strong>{{ report.kpis.high }}</strong> high severity observations.
+        {% if report.kpis.open or report.kpis.resolved %}
+        Source summary reports <strong>{{ report.kpis.open }}</strong> open
+        {% if report.kpis.resolved %} and <strong>{{ report.kpis.resolved }}</strong> resolved{% endif %}.
+        {% endif %}
+        {% if report.kpis.subdomains %}
+        Discovery enumerated <strong>{{ report.kpis.subdomains }}</strong> subdomains.
+        {% endif %}
+        {% if report.kpis.darkWeb %}
+        Dark-web monitoring recorded <strong>{{ report.kpis.darkWeb }}</strong> credential exposures requiring validation.
+        {% endif %}
+      </p>
+
+      {% if report.metadata.assessmentBasis %}
+      <p class="narrative" style="margin-top:3mm;">
+        <strong>Assessment basis.</strong> {{ report.metadata.assessmentBasis }}
+      </p>
+      {% endif %}
+    </div>
+
+    <div>
+      <div class="panel">
+        <div class="panel-title">Status snapshot</div>
+        <p class="stat-inline"><strong>{{ report.kpis.open }}</strong> open</p>
+        {% if report.kpis.resolved %}
+        <p class="stat-inline"><strong>{{ report.kpis.resolved }}</strong> resolved / remainder</p>
+        {% endif %}
+        {% if report.kpis.medium %}
+        <p class="stat-inline"><strong>{{ report.kpis.medium }}</strong> medium</p>
+        {% endif %}
+        {% if report.kpis.low %}
+        <p class="stat-inline"><strong>{{ report.kpis.low }}</strong> low</p>
+        {% endif %}
+        {% if report.kpis.info %}
+        <p class="stat-inline"><strong>{{ report.kpis.info }}</strong> informational</p>
+        {% endif %}
+        {% if report.scope.uniqueIpCount %}
+        <p class="stat-inline" style="margin-top:2mm;"><strong>{{ report.scope.uniqueIpCount }}</strong> unique IP addresses observed</p>
+        {% endif %}
+        {% if report.scope.ports and report.scope.ports.length %}
+        <p class="stat-inline"><strong>{{ report.scope.ports.length }}</strong> distinct ports in findings</p>
+        {% endif %}
+      </div>
+
+      {% if report.charts.findingsByCategory and report.charts.findingsByCategory.length %}
+      <div class="panel">
+        <div class="panel-title">Findings by category</div>
+        <div class="bar-list">
+          {% for row in report.charts.findingsByCategory %}
+          <div class="bar-row" style="grid-template-columns: 1fr 12mm;">
+            <div>
+              <div class="name" style="text-transform:none;letter-spacing:0;margin-bottom:0.8mm;">{{ row.label }}</div>
+              <div class="bar-track">
+                <div class="bar-fill" style="width: {{ row.barWidth }}%;"></div>
+              </div>
+            </div>
+            <div class="count">{{ row.count }}</div>
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if report.metadata.summaryNote %}
+  <div class="note-box">{{ report.metadata.summaryNote }}</div>
+  {% endif %}
+</section>
+{% endif %}
+
+{# ========================= SCOPE / ATTACK SURFACE ========================= #}
+{% if report.sections.showScope %}
+<section class="section">
+  <h2 class="section-heading">Assessment Scope &amp; Attack Surface</h2>
+  <p class="section-sub">Externally observable assets and services represented in this assessment dataset.</p>
+  <hr class="section-rule" />
+
+  {% if report.metadata.domain and report.subdomains.hosts.length %}
+  <div class="scope-diagram">
+    <div class="scope-root">{{ report.metadata.domain }}</div>
+    <div class="scope-hosts">
+      {% for h in report.subdomains.hosts %}
+      <div class="scope-host">
+        <span class="hn">{{ h.hostname }}</span>
+        {% if h.ipAddress %}<span class="ip">{{ h.ipAddress }}</span>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  {% if report.subdomains.methods.length %}
+  <p class="stat-inline" style="margin-bottom:3mm;">
+    Discovery methods:
+    {% for m in report.subdomains.methods %}
+      <span class="mono">{{ m }}</span>{% if not loop.last %}, {% endif %}
+    {% endfor %}
+  </p>
+  {% endif %}
+
+  {% if report.assets.length %}
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Host</th>
+        <th>IP</th>
+        <th>Findings</th>
+        <th>Critical</th>
+        <th>High</th>
+        <th>Max risk</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in report.assets %}
+      <tr>
+        <td class="host wrap">{{ a.hostname }}</td>
+        <td class="host">{{ a.ipAddress or '—' }}</td>
+        <td>{{ a.findingCount }}</td>
+        <td>{{ a.severityCounts.critical }}</td>
+        <td>{{ a.severityCounts.high }}</td>
+        <td>
+          {% if a.maxSeverity %}
+          <span class="badge {{ a.maxSeverity }}">{{ a.maxSeverityLabel }}</span>
+          {% else %}
+          —
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+</section>
+{% endif %}
+
+{# ========================= PRIORITY FINDINGS ========================= #}
+{% if report.sections.showPriority %}
+<section class="section">
+  <h2 class="section-heading">Priority Findings</h2>
+  <p class="section-sub">Ranked by severity, risk score, confidence, and status.</p>
+  <hr class="section-rule" />
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Severity</th>
+        <th>Finding</th>
+        <th>Asset</th>
+        <th>Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in report.priorityFindings %}
+      <tr>
+        <td class="num">{{ f.displayNumberLabel }}</td>
+        <td><span class="badge {{ f.severity }}">{{ f.severityLabel }}</span></td>
+        <td class="wrap">{{ f.title }}</td>
+        <td class="host wrap">{{ f.host or '—' }}</td>
+        <td class="score">{{ f.riskScoreLabel if f.riskScoreLabel !== null else '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{# ========================= FINDINGS BY ASSET ========================= #}
+{% if report.sections.showByAsset %}
+<section class="section">
+  <h2 class="section-heading">Findings by Asset</h2>
+  <p class="section-sub">Compact inventory of issues grouped by hostname.</p>
+  <hr class="section-rule" />
+
+  {% for a in report.assets %}
+    {% if a.findingCount > 0 %}
+    <div class="asset-block">
+      <div class="asset-head">
+        <div class="asset-host">{{ a.hostname }}</div>
+        <div class="asset-meta">
+          {{ a.findingCount }} finding{% if a.findingCount != 1 %}s{% endif %}
+          {% if a.ipAddress %} · <span class="mono">{{ a.ipAddress }}</span>{% endif %}
+        </div>
+      </div>
+      <div class="asset-sevline">
+        Critical {{ a.severityCounts.critical }}
+        · High {{ a.severityCounts.high }}
+        · Medium {{ a.severityCounts.medium }}
+        · Low {{ a.severityCounts.low }}
+        · Info {{ a.severityCounts.info }}
+      </div>
+      <ul class="asset-findings">
+        {% for f in a.compactFindings %}
+        <li>
+          <span class="badge {{ f.severity }}">{{ f.severityLabel }}</span>
+          <span class="wrap">{{ f.title }}</span>
+        </li>
+        {% endfor %}
+        {% if a.findingCount > a.compactFindings.length %}
+        <li>
+          <span></span>
+          <span class="muted tiny">+ {{ a.findingCount - a.compactFindings.length }} additional in detailed findings / appendix</span>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+    {% endif %}
+  {% endfor %}
+</section>
+{% endif %}
+
+{# ========================= DETAILED FINDINGS ========================= #}
+{% if report.sections.showDetailed %}
+<section class="section">
+  <h2 class="section-heading">Detailed Findings</h2>
+  <p class="section-sub">Full technical detail for each observation in priority order.</p>
+  <hr class="section-rule" />
+
+  {% for f in report.findings %}
+  <article class="finding sev-{{ f.severity }}{% if f.isCriticalOrHigh %} page-prefer{% endif %}{% if loop.first %} first-finding{% endif %}">
+    <div class="finding-topline">
+      <div class="finding-num">{{ f.displayNumberLabel }}</div>
+      <div>
+        <span class="badge {{ f.severity }}">{{ f.severityLabel }}</span>
+        {% if f.statusLabel %}
+        <span class="badge {{ f.status | lower }}">{{ f.statusLabel }}</span>
+        {% endif %}
+      </div>
+    </div>
+    <hr class="finding-rule" />
+    <h3 class="finding-title">{{ f.title }}</h3>
+    {% if f.summary %}
+    <p class="finding-summary">{{ f.summary }}</p>
+    {% endif %}
+
+    {% if f.metaRows.length %}
+    <div class="meta-grid">
+      {% for cell in f.metaRows %}
+      <div class="meta-cell">
+        <span class="meta-label">{{ cell.label }}</span>
+        <div class="meta-value{% if cell.mono %} mono{% endif %}">
+          {% if cell.href %}
+          <a href="{{ cell.href }}">{{ cell.value }}</a>
+          {% else %}
+          {{ cell.value }}
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    {% if f.description %}
+    <div class="block">
+      <div class="block-title">What we found</div>
+      <div class="block-body">{{ f.description }}</div>
+    </div>
+    {% endif %}
+
+    {% if f.impact %}
+    <div class="block">
+      <div class="block-title">Why this matters</div>
+      <div class="block-body">{{ f.impact }}</div>
+    </div>
+    {% endif %}
+
+    {% if f.evidence.hasEvidence %}
+    <div class="block">
+      <div class="block-title">Evidence</div>
+      <div class="block-body">
+        {% if f.evidence.summary %}
+        <div class="evidence-box" style="margin-bottom:2mm;">{{ f.evidence.summary }}</div>
+        {% endif %}
+        {% if f.evidence.matcher %}
+        <div class="evidence-kv"><div class="k">Matcher</div><div class="v">{{ f.evidence.matcher }}</div></div>
+        {% endif %}
+        {% if f.evidence.matchedAt %}
+        <div class="evidence-kv"><div class="k">Matched at</div><div class="v">{{ f.evidence.matchedAt }}</div></div>
+        {% endif %}
+        {% if f.evidence.parameter %}
+        <div class="evidence-kv"><div class="k">Parameter</div><div class="v">{{ f.evidence.parameter }}</div></div>
+        {% endif %}
+        {% if f.evidence.extractedResults.length %}
+        <div class="evidence-kv">
+          <div class="k">Extracted</div>
+          <div class="v">
+            {% for item in f.evidence.extractedResults %}
+            <div>{{ item }}</div>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+        {% if f.evidence.assessmentMethods.length %}
+        <div class="evidence-kv">
+          <div class="k">Method</div>
+          <div class="v">{{ f.evidence.assessmentMethods | join(', ') }}</div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if f.remediation.hasRemediation %}
+    <div class="block">
+      <div class="block-title">Recommended remediation</div>
+      <div class="block-body">
+        {% if f.remediation.solution %}
+        <p>{{ f.remediation.solution }}</p>
+        {% endif %}
+        {% if f.remediation.steps.length %}
+        <ol class="steps">
+          {% for step in f.remediation.steps %}
+          <li>{{ step }}</li>
+          {% endfor %}
+        </ol>
+        {% endif %}
+        {% if f.remediation.owner %}
+        <p style="margin-top:2mm;"><span class="tiny muted">SUGGESTED OWNER</span><br />{{ f.remediation.owner }}</p>
+        {% endif %}
+        {% if f.remediation.validation %}
+        <p style="margin-top:2mm;"><span class="tiny muted">VALIDATION</span><br />{{ f.remediation.validation }}</p>
+        {% endif %}
+        {% if f.remediation.priorityRationale %}
+        <p style="margin-top:2mm;"><span class="tiny muted">PRIORITY RATIONALE</span><br />{{ f.remediation.priorityRationale }}</p>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if f.classification.frameworkMappings.length %}
+    <div class="block">
+      <div class="block-title">Compliance relevance</div>
+      <div class="block-body">
+        {% for fw in f.classification.frameworkMappings %}
+        <div class="framework-block">
+          <div class="framework-name">{{ fw.name }}</div>
+          {% for c in fw.controls %}
+          <div class="control-row">
+            <div class="cid">{{ c.id or '—' }}</div>
+            <div>{{ c.name or c.display }}</div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endfor %}
+        <p class="footer-note">Mappings indicate control relevance only and do not themselves establish a formal audit conclusion.</p>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if f.classification.hasClassification %}
+    <div class="block">
+      <div class="block-title">Classification</div>
+      <div class="block-body">
+        {% if f.classification.cve.length %}
+        <p><span class="tiny muted">CVE</span></p>
+        <ul class="class-list">
+          {% for item in f.classification.cve %}
+          <li><span class="id">{{ item.id or item.display }}</span>{% if item.name %} — {{ item.name }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if f.classification.cwe.length %}
+        <p><span class="tiny muted">CWE</span></p>
+        <ul class="class-list">
+          {% for item in f.classification.cwe %}
+          <li><span class="id">{{ item.id or item.display }}</span>{% if item.name %} — {{ item.name }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if f.classification.owasp.length %}
+        <p><span class="tiny muted">OWASP</span></p>
+        <ul class="class-list">
+          {% for item in f.classification.owasp %}
+          <li><span class="id">{{ item.id or item.display }}</span>{% if item.name %} — {{ item.name }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if f.classification.wasc.length %}
+        <p><span class="tiny muted">WASC</span></p>
+        <ul class="class-list">
+          {% for item in f.classification.wasc %}
+          <li><span class="id">{{ item.id or item.display }}</span>{% if item.name %} — {{ item.name }}{% endif %}</li>
+          {% endfor %}
+        </ul>
+        {% endif %}
+        {% if f.classification.tags.length %}
+        <p style="margin-top:2mm;"><span class="tiny muted">TAGS</span></p>
+        <div class="tag-list">
+          {% for t in f.classification.tags %}
+          <span class="tag">{{ t }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if f.assessment.hasAssessmentNotes %}
+    <div class="block">
+      <div class="block-title">Assessment notes</div>
+      <dl class="assessment-notes">
+        {% if f.assessment.findingType %}
+        <dt>Finding type</dt>
+        <dd>{{ f.assessment.findingType }}</dd>
+        {% endif %}
+        {% if f.assessment.complianceConclusion %}
+        <dt>Compliance conclusion</dt>
+        <dd>{{ f.assessment.complianceConclusion }}</dd>
+        {% endif %}
+        {% if f.assessment.auditorNote %}
+        <dt>Auditor note</dt>
+        <dd>{{ f.assessment.auditorNote }}</dd>
+        {% endif %}
+        {% if f.assessment.managementResponse %}
+        <dt>Management response</dt>
+        <dd>{{ f.assessment.managementResponse }}</dd>
+        {% endif %}
+        {% if f.assessment.riskAcceptance %}
+        <dt>Risk acceptance</dt>
+        <dd>{{ f.assessment.riskAcceptance }}</dd>
+        {% endif %}
+      </dl>
+    </div>
+    {% endif %}
+  </article>
+  {% endfor %}
+</section>
+{% endif %}
+
+{# ========================= COMPLIANCE OVERVIEW ========================= #}
+{% if report.sections.showCompliance %}
+<section class="section">
+  <h2 class="section-heading">Compliance Overview</h2>
+  <p class="section-sub">Aggregated control relevance mappings from findings. These counts do not constitute audit pass/fail results.</p>
+  <hr class="section-rule" />
+
+  {% for fw in report.frameworkOverview %}
+  <div class="framework-block avoid-break" style="margin-bottom:5mm;">
+    <div class="framework-name">{{ fw.name }}</div>
+    {% if fw.mappingBasis %}
+    <p class="tiny muted" style="margin-bottom:2mm;">{{ fw.mappingBasis }} · {{ fw.totalMappedFindings }} mapped findings</p>
+    {% else %}
+    <p class="tiny muted" style="margin-bottom:2mm;">{{ fw.totalMappedFindings }} mapped findings</p>
+    {% endif %}
+    <table class="data dense">
+      <thead>
+        <tr>
+          <th>Control</th>
+          <th>Name</th>
+          <th>Findings</th>
+          <th>Crit</th>
+          <th>High</th>
+          <th>Med</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in fw.controls %}
+        <tr>
+          <td class="mono">{{ c.id }}</td>
+          <td class="wrap">{{ c.name or '—' }}</td>
+          <td>{{ c.findingCount }}</td>
+          <td>{{ c.severityCounts.critical }}</td>
+          <td>{{ c.severityCounts.high }}</td>
+          <td>{{ c.severityCounts.medium }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endfor %}
+
+  <div class="note-box">
+    Framework mappings indicate relevance to referenced controls and criteria. They are not formal conclusions of nonconformity, exception, or control ineffectiveness unless explicitly stated in the source assessment fields.
+  </div>
+</section>
+{% endif %}
+
+{# ========================= REMEDIATION PRIORITIES ========================= #}
+{% if report.sections.showRemediation %}
+<section class="section">
+  <h2 class="section-heading">Remediation Priorities</h2>
+  <p class="section-sub">Grouped from finding categories and severity. Priority bands are derived from the highest severity present in each group.</p>
+  <hr class="section-rule" />
+
+  <table class="data">
+    <thead>
+      <tr>
+        <th>Priority</th>
+        <th>Action</th>
+        <th>Category</th>
+        {% if report.remediation.hasOwner %}<th>Owner</th>{% endif %}
+        <th>Findings</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in report.remediation.rows %}
+      <tr>
+        <td><span class="badge {{ row.priority | lower }}">{{ row.priority }}</span></td>
+        <td class="wrap">{{ row.action }}</td>
+        <td>{{ row.categoryLabel }}</td>
+        {% if report.remediation.hasOwner %}<td>{{ row.owner or '—' }}</td>{% endif %}
+        <td>{{ row.findingCount }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{# ========================= DARK WEB ========================= #}
+{% if report.sections.showDarkWeb %}
+<section class="section">
+  <h2 class="section-heading">Dark-Web Exposure</h2>
+  <p class="section-sub">
+    {% if report.darkWeb.query %}Observations related to <span class="mono">{{ report.darkWeb.query }}</span>.{% endif %}
+    Dark-web observations are indicators requiring validation and do not independently prove active compromise.
+  </p>
+  <hr class="section-rule" />
+
+  {% if report.darkWeb.summary %}
+  <div class="kpi-grid" style="grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom:5mm;">
+    {% if report.darkWeb.summary.accounts !== null %}
+    <div class="kpi"><div class="value">{{ report.darkWeb.summary.accounts }}</div><div class="label">Accounts</div></div>
+    {% endif %}
+    {% if report.darkWeb.summary.sources !== null %}
+    <div class="kpi"><div class="value">{{ report.darkWeb.summary.sources }}</div><div class="label">Sources</div></div>
+    {% endif %}
+    {% if report.darkWeb.summary.plaintext !== null %}
+    <div class="kpi critical"><div class="value">{{ report.darkWeb.summary.plaintext }}</div><div class="label">Plaintext</div></div>
+    {% endif %}
+    {% if report.darkWeb.summary.hashed !== null %}
+    <div class="kpi"><div class="value">{{ report.darkWeb.summary.hashed }}</div><div class="label">Hashed</div></div>
+    {% endif %}
+  </div>
+  {% endif %}
+
+  {% if report.darkWeb.exposures.length %}
+  <table class="data dense">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Severity</th>
+        <th>Identity</th>
+        <th>Source</th>
+        <th>Date</th>
+        <th>Secret</th>
+        <th>Exposed</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in report.darkWeb.exposures %}
+      <tr>
+        <td class="mono">{{ e.id or '—' }}</td>
+        <td><span class="badge {{ e.severity }}">{{ e.severityLabel }}</span></td>
+        <td>
+          <div class="mono wrap">{{ e.identity }}</div>
+          {% if e.identityKind %}<div class="tiny muted">{{ e.identityKind }}</div>{% endif %}
+        </td>
+        <td class="wrap">{{ e.source or '—' }}</td>
+        <td class="mono">{{ e.breachedAtLabel or '—' }}</td>
+        <td>
+          {% if e.secret %}
+          <div class="mono wrap">{{ e.secret }}</div>
+          {% endif %}
+          {% if e.secretKind or e.algorithm %}
+          <div class="tiny muted">
+            {{ e.secretKind }}{% if e.algorithm %} · {{ e.algorithm }}{% endif %}
+          </div>
+          {% endif %}
+        </td>
+        <td class="wrap small">{{ e.exposed | join(', ') if e.exposed.length else '—' }}</td>
+      </tr>
+      {% if e.notes %}
+      <tr>
+        <td colspan="{% if true %}7{% endif %}" class="secondary small" style="padding-top:0;border-bottom:0.5pt solid var(--border);">{{ e.notes }}</td>
+      </tr>
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  <div class="note-box">
+    Secrets shown here are redacted or truncated as provided by the source. Treat all dark-web material as untrusted indicators pending organizational validation.
+  </div>
+</section>
+{% endif %}
+
+{# ========================= APPENDIX: ALL FINDINGS ========================= #}
+{% if report.sections.showAppendixFindings %}
+<section class="section">
+  <h2 class="section-heading">Appendix A — All Findings</h2>
+  <p class="section-sub">Complete index of findings included in this report.</p>
+  <hr class="section-rule" />
+
+  <table class="data dense">
+    <thead>
+      <tr>
+        <th class="num">#</th>
+        <th>Severity</th>
+        <th>Finding</th>
+        <th>Host</th>
+        <th>Risk</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for f in report.appendixFindings %}
+      <tr>
+        <td class="num">{{ f.numberLabel }}</td>
+        <td><span class="badge {{ f.severity }}">{{ f.severityLabel }}</span></td>
+        <td class="wrap">{{ f.title }}</td>
+        <td class="host wrap">{{ f.host }}</td>
+        <td class="score">{{ f.riskScoreLabel }}</td>
+        <td>{{ f.statusLabel }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{# ========================= APPENDIX: ASSETS ========================= #}
+{% if report.sections.showAppendixAssets %}
+<section class="section">
+  <h2 class="section-heading">Appendix B — Assets &amp; Subdomains</h2>
+  <p class="section-sub">Discovered and assessed hosts represented in the source dataset.</p>
+  <hr class="section-rule" />
+
+  <table class="data dense">
+    <thead>
+      <tr>
+        <th>Hostname</th>
+        <th>IP</th>
+        <th>Source</th>
+        <th>Ports</th>
+        <th>Services</th>
+        <th>Findings</th>
+        <th>Max severity</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for a in report.appendixAssets %}
+      <tr>
+        <td class="host wrap">{{ a.hostname }}</td>
+        <td class="host">{{ a.ipAddress }}</td>
+        <td>{{ a.source }}</td>
+        <td class="mono">{{ a.ports }}</td>
+        <td class="wrap small">{{ a.services }}</td>
+        <td>{{ a.findingCount }}</td>
+        <td>
+          {% if a.maxSeverity %}
+          <span class="badge {{ a.maxSeverity }}">{{ a.maxSeverityLabel }}</span>
+          {% else %}
+          —
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
+
+{# ========================= METHODOLOGY / DISCLAIMER ========================= #}
+{% if report.sections.showMethodology %}
+<section class="section">
+  <h2 class="section-heading">Methodology &amp; Disclaimer</h2>
+  <hr class="section-rule" />
+
+  <div class="block">
+    <div class="block-title">Methodology</div>
+    <div class="block-body">
+      <p>
+        This report reflects an
+        <strong>{{ report.metadata.assessmentTypeLabel }}</strong>
+        performed by {{ report.metadata.brand }}.
+        {% if report.methodology.assessmentBasis %}
+        {{ report.methodology.assessmentBasis }}
+        {% else %}
+        Testing was limited to unauthenticated external observations present in the source dataset.
+        {% endif %}
+      </p>
+      {% if report.methodology.methods.length %}
+      <p style="margin-top:3mm;"><strong>Techniques evidenced in this dataset:</strong></p>
+      <ul class="method-list">
+        {% for m in report.methodology.methods %}
+        <li>{{ m.label }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+      <p class="footer-note">
+        Authenticated testing, exploitation, or internal control effectiveness testing is not claimed unless explicitly present in the source data.
+      </p>
+    </div>
+  </div>
+
+  <div class="block" style="margin-top:5mm;">
+    <div class="block-title">Disclaimer</div>
+    <div class="block-body disclaimer">
+      {% if report.metadata.summaryNote %}
+      <p>{{ report.metadata.summaryNote }}</p>
+      {% endif %}
+      <ul>
+        <li>Findings may represent externally observable conditions and may require organizational context to interpret fully.</li>
+        <li>Framework mappings indicate relevance only and are not automatic audit conclusions, nonconformities, or exceptions.</li>
+        <li>Dark-web observations do not automatically prove an active breach or credential validity.</li>
+        <li>This report reflects data available at scan/export time
+          {% if report.metadata.scanDateLabel %}({{ report.metadata.scanDateLabel }}){% endif %}
+          and was generated on {{ report.metadata.generatedAtLabel }}.</li>
+        <li>This document is confidential and intended solely for the named recipient organization.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="margin-top:10mm; display:flex; justify-content:space-between; align-items:flex-end; border-top:0.5pt solid var(--border); padding-top:3mm;">
+    <div>
+      <div class="cover-brand" style="font-size:9pt;">{{ report.metadata.brand }}</div>
+      <div class="tiny muted" style="margin-top:1mm;">
+        Schema {{ report.metadata.schemaVersion or 'n/a' }}
+        {% if report.metadata.scanId %} · <span class="mono">{{ report.metadata.scanId }}</span>{% endif %}
+      </div>
+    </div>
+    <div class="cover-confidential">Confidential</div>
+  </div>
+</section>
+{% endif %}
+
+</body>
+</html>
