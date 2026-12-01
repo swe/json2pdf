@@ -1,8 +1,23 @@
 {
   "agent": {
     "name": "ragnarok",
-    "schemaVersion": "2.0.0",
+    "schemaVersion": "2.1.0",
     "assessmentType": "external-compliance-control-assessment"
+  },
+  "report": {
+    "title": "External Security Assessment",
+    "assessmentName": "Heimdall External Perimeter Review",
+    "client": {
+      "name": "Heimdall Demo"
+    },
+    "initiatedBy": "Svalbard Security",
+    "startedAt": "2026-11-28T14:02:11Z",
+    "completedAt": "2026-11-28T17:46:38Z",
+    "durationSeconds": 13467,
+    "scope": {
+      "domain": "heimdall.demo",
+      "hostsAssessed": 14
+    }
   },
   "summary": {
     "total": 55,
@@ -40,6 +55,8 @@
       "id": "27d6c4c3-bcc5-5b33-8573-dbf58155d957",
       "ragnarok": {
         "title": "Remote Desktop Service Exposed to the Internet",
+        "weaknessId": "RGN-NET-0001",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 3389 is reachable from an untrusted Internet vantage point. RDP is directly reachable from an untrusted Internet vantage point.",
         "summary": "Internet-exposed RDP is a primary ransomware and credential-stuffing entry point.",
         "severity": "critical",
@@ -107,7 +124,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Unauthorized Access",
+          "Credential Attacks"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:3389 succeeded. RDP is directly reachable from an untrusted Internet vantage point.",
@@ -134,9 +155,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -147,15 +181,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:05:11Z",
+        "lastSeenAt": "2026-11-28T14:05:11Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -169,6 +203,8 @@
       "id": "7ab5f3dc-8453-586c-ac42-13afc373617a",
       "ragnarok": {
         "title": "VNC Remote Administration Service Exposed to the Internet",
+        "weaknessId": "RGN-NET-0002",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 5900 is reachable from an untrusted Internet vantage point. VNC is directly reachable from an untrusted Internet vantage point.",
         "summary": "Public VNC exposes remote desktop sessions to brute-force and eavesdropping.",
         "severity": "high",
@@ -236,7 +272,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Unauthorized Access",
+          "Credential Attacks"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:5900 succeeded. VNC is directly reachable from an untrusted Internet vantage point.",
@@ -263,9 +303,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -276,15 +329,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:09:28Z",
+        "lastSeenAt": "2026-11-28T14:09:28Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -298,6 +351,8 @@
       "id": "8b171d8a-9cc8-52a0-9f3e-1bb99a763ce2",
       "ragnarok": {
         "title": "MySQL Database Service Exposed to the Internet",
+        "weaknessId": "RGN-NET-0003",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 3306 is reachable from an untrusted Internet vantage point. MySQL is directly reachable from an untrusted Internet vantage point.",
         "summary": "Public MySQL accepts untrusted connections and can leak or corrupt production data.",
         "severity": "critical",
@@ -365,7 +420,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Data Exposure",
+          "Unauthorized Access"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:3306 succeeded. MySQL is directly reachable from an untrusted Internet vantage point.",
@@ -392,9 +451,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -405,15 +477,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:13:45Z",
+        "lastSeenAt": "2026-11-28T14:13:45Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -427,6 +499,8 @@
       "id": "8f3f37f3-340a-58b2-b575-7fd0152492b3",
       "ragnarok": {
         "title": "PostgreSQL Database Service Exposed to the Internet",
+        "weaknessId": "RGN-NET-0004",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 5432 is reachable from an untrusted Internet vantage point. PostgreSQL is directly reachable from an untrusted Internet vantage point.",
         "summary": "Public PostgreSQL accepts untrusted connections and can leak or corrupt production data.",
         "severity": "critical",
@@ -494,7 +568,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Data Exposure",
+          "Unauthorized Access"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:5432 succeeded. PostgreSQL is directly reachable from an untrusted Internet vantage point.",
@@ -521,9 +599,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -534,15 +625,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:18:02Z",
+        "lastSeenAt": "2026-11-28T14:18:02Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -556,6 +647,8 @@
       "id": "32b3427b-a211-565c-882d-0f06c27b46aa",
       "ragnarok": {
         "title": "Redis Service Exposed to the Internet",
+        "weaknessId": "RGN-NET-0005",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 6379 is reachable from an untrusted Internet vantage point. Redis is directly reachable from an untrusted Internet vantage point.",
         "summary": "Unauthenticated Redis on the Internet commonly enables remote code execution or full data theft.",
         "severity": "critical",
@@ -623,7 +716,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Data Exposure",
+          "Remote Code Execution"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:6379 succeeded. Redis is directly reachable from an untrusted Internet vantage point.",
@@ -650,9 +747,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -663,15 +773,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:21:19Z",
+        "lastSeenAt": "2026-11-28T14:21:19Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -685,6 +795,8 @@
       "id": "6f40eaca-4b9c-538d-a5f0-9d5cac10dbcb",
       "ragnarok": {
         "title": "Elasticsearch Service Exposed to the Internet",
+        "weaknessId": "RGN-NET-0006",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 9200 is reachable from an untrusted Internet vantage point. Elasticsearch is directly reachable from an untrusted Internet vantage point.",
         "summary": "Public Elasticsearch frequently allows unauthenticated search and bulk data exfiltration.",
         "severity": "critical",
@@ -752,7 +864,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Data Exposure",
+          "Unauthorized Access"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:9200 succeeded. Elasticsearch is directly reachable from an untrusted Internet vantage point.",
@@ -779,9 +895,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -792,15 +921,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:25:36Z",
+        "lastSeenAt": "2026-11-28T14:25:36Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -814,6 +943,8 @@
       "id": "ab36239f-5250-5325-a5cd-2e4202eed5a6",
       "ragnarok": {
         "title": "MongoDB Service Exposed to the Internet",
+        "weaknessId": "RGN-NET-0007",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 27017 is reachable from an untrusted Internet vantage point. MongoDB is directly reachable from an untrusted Internet vantage point.",
         "summary": "Internet-exposed MongoDB routinely leads to ransomware wipes and data dumps.",
         "severity": "critical",
@@ -881,7 +1012,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Data Exposure",
+          "Unauthorized Access"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:27017 succeeded. MongoDB is directly reachable from an untrusted Internet vantage point.",
@@ -908,9 +1043,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -921,15 +1069,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:29:53Z",
+        "lastSeenAt": "2026-11-28T14:29:53Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -943,6 +1091,8 @@
       "id": "30cd653b-af56-51e3-9e96-aa3061d7f1bf",
       "ragnarok": {
         "title": "Docker API Exposed to the Internet",
+        "weaknessId": "RGN-NET-0008",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 2375 is reachable from an untrusted Internet vantage point. The Docker API is directly reachable from an untrusted Internet vantage point.",
         "summary": "An open Docker API lets remote attackers spawn privileged containers on the host.",
         "severity": "critical",
@@ -1010,7 +1160,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Remote Code Execution",
+          "Host Compromise"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:2375 succeeded. The Docker API is directly reachable from an untrusted Internet vantage point.",
@@ -1037,9 +1191,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -1050,15 +1217,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:34:10Z",
+        "lastSeenAt": "2026-11-28T14:34:10Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -1072,6 +1239,8 @@
       "id": "681683b7-78f1-541f-8445-4ea243e42346",
       "ragnarok": {
         "title": "Kubernetes API Server Exposed to the Internet",
+        "weaknessId": "RGN-NET-0009",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 6443 is reachable from an untrusted Internet vantage point. The Kubernetes API endpoint is directly reachable from the Internet.",
         "summary": "A reachable Kubernetes API from the Internet is a cluster-takeover class exposure.",
         "severity": "critical",
@@ -1139,7 +1308,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Unauthorized Access",
+          "Cluster Compromise"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:6443 succeeded. The Kubernetes API endpoint is directly reachable from the Internet.",
@@ -1166,9 +1339,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -1179,15 +1365,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:37:27Z",
+        "lastSeenAt": "2026-11-28T14:37:27Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -1201,6 +1387,8 @@
       "id": "a209e721-dd22-5417-86b1-ce87be70bbb6",
       "ragnarok": {
         "title": "FTP Service Exposed to the Internet",
+        "weaknessId": "RGN-NET-0010",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 21 is reachable from an untrusted Internet vantage point. FTP is reachable from the Internet and may permit plaintext authentication or data transfer.",
         "summary": "Internet-facing FTP often permits cleartext credentials and anonymous file access.",
         "severity": "medium",
@@ -1268,7 +1456,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Unauthorized Access",
+          "Credential Attacks"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:21 succeeded. FTP is reachable from the Internet and may permit plaintext authentication or data transfer.",
@@ -1295,9 +1487,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -1308,15 +1513,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:41:44Z",
+        "lastSeenAt": "2026-11-28T14:41:44Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -1330,6 +1535,8 @@
       "id": "dbd3229b-853e-5f85-87d2-7a3850082ed1",
       "ragnarok": {
         "title": "Telnet Service Exposed to the Internet",
+        "weaknessId": "RGN-NET-0011",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 23 is reachable from an untrusted Internet vantage point. Telnet is reachable from the Internet and does not provide modern transport encryption.",
         "summary": "Cleartext Telnet exposes administrative sessions and credentials to network eavesdropping.",
         "severity": "critical",
@@ -1397,7 +1604,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Unauthorized Access",
+          "Credential Attacks"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:23 succeeded. Telnet is reachable from the Internet and does not provide modern transport encryption.",
@@ -1424,9 +1635,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -1437,15 +1661,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:46:01Z",
+        "lastSeenAt": "2026-11-28T14:46:01Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -1459,6 +1683,8 @@
       "id": "0fabb593-3263-5c02-ba8e-212e4f177047",
       "ragnarok": {
         "title": "SMB Service Exposed to the Internet",
+        "weaknessId": "RGN-NET-0012",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 445 is reachable from an untrusted Internet vantage point. SMB is directly reachable from an untrusted Internet vantage point.",
         "summary": "Internet-facing SMB is a classic wormable lateral-movement surface.",
         "severity": "critical",
@@ -1526,7 +1752,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Unauthorized Access",
+          "Credential Attacks"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:445 succeeded. SMB is directly reachable from an untrusted Internet vantage point.",
@@ -1553,9 +1783,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -1566,15 +1809,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:49:18Z",
+        "lastSeenAt": "2026-11-28T14:49:18Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -1588,6 +1831,8 @@
       "id": "66660d87-5cdf-5738-b722-41b4d1d466e6",
       "ragnarok": {
         "title": "SSH Administrative Service Broadly Exposed to the Internet",
+        "weaknessId": "RGN-NET-0013",
+        "weaknessType": "exposure",
         "description": "External scanning confirmed that TCP port 22 is reachable from an untrusted Internet vantage point. SSH is reachable from arbitrary Internet sources; this may be legitimate but should be validated.",
         "summary": "Broadly reachable SSH increases brute-force and internet-wide scanning risk.",
         "severity": "medium",
@@ -1655,7 +1900,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Unauthorized Access",
+          "Credential Attacks"
+        ]
       },
       "evidence": {
         "summary": "TCP connection to 203.0.113.10:22 succeeded. SSH is reachable from arbitrary Internet sources; this may be legitimate but should be validated.",
@@ -1682,9 +1931,22 @@
         "validation": "An external re-scan confirms the service is no longer broadly reachable, or the exposure is explicitly approved and constrained.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -1695,15 +1957,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:53:35Z",
+        "lastSeenAt": "2026-11-28T14:53:35Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -1717,6 +1979,8 @@
       "id": "6c596cfc-557b-5a07-a1af-383336a1512f",
       "ragnarok": {
         "title": "Deprecated TLS 1.0 Protocol Supported",
+        "weaknessId": "RGN-TLS-0001",
+        "weaknessType": "security-misconfiguration",
         "description": "The public TLS endpoint exhibits an externally verifiable transport-security condition. A remote TLS handshake succeeded using TLS 1.0.",
         "summary": "TLS 1.0 remains negotiable, weakening transport confidentiality guarantees.",
         "severity": "high",
@@ -1784,7 +2048,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Traffic Interception",
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "A remote TLS handshake succeeded using TLS 1.0.",
@@ -1809,9 +2077,22 @@
         "validation": "A repeat external TLS scan no longer detects the condition.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Transport Layer Security Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -1822,15 +2103,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T14:57:52Z",
+        "lastSeenAt": "2026-11-28T14:57:52Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -1844,6 +2125,8 @@
       "id": "75b5f214-7fc7-5c13-9a07-b1a7c8c41fbf",
       "ragnarok": {
         "title": "Deprecated TLS 1.1 Protocol Supported",
+        "weaknessId": "RGN-TLS-0002",
+        "weaknessType": "security-misconfiguration",
         "description": "The public TLS endpoint exhibits an externally verifiable transport-security condition. A remote TLS handshake succeeded using TLS 1.1.",
         "summary": "TLS 1.1 remains negotiable on a public endpoint and should be disabled.",
         "severity": "medium",
@@ -1911,7 +2194,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Traffic Interception",
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "A remote TLS handshake succeeded using TLS 1.1.",
@@ -1936,9 +2223,22 @@
         "validation": "A repeat external TLS scan no longer detects the condition.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Transport Layer Security Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -1949,15 +2249,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:02:09Z",
+        "lastSeenAt": "2026-11-28T15:02:09Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -1971,6 +2271,8 @@
       "id": "1e63d537-0960-5553-9877-df3818270fdc",
       "ragnarok": {
         "title": "Weak TLS Cipher Suite Supported",
+        "weaknessId": "RGN-TLS-0003",
+        "weaknessType": "security-misconfiguration",
         "description": "The public TLS endpoint exhibits an externally verifiable transport-security condition. Cipher enumeration identified a legacy or weak cipher suite accepted by the endpoint.",
         "summary": "Weak cipher suites remain offered to clients connecting over the public Internet.",
         "severity": "medium",
@@ -2038,7 +2340,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Traffic Interception",
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "Cipher enumeration identified a legacy or weak cipher suite accepted by the endpoint.",
@@ -2063,9 +2369,22 @@
         "validation": "A repeat external TLS scan no longer detects the condition.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Transport Layer Security Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -2076,15 +2395,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:05:26Z",
+        "lastSeenAt": "2026-11-28T15:05:26Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -2098,6 +2417,8 @@
       "id": "9c955d1e-30e9-582e-99e5-462125a8db3c",
       "ragnarok": {
         "title": "TLS Certificate Has Expired",
+        "weaknessId": "RGN-TLS-0004",
+        "weaknessType": "security-misconfiguration",
         "description": "The public TLS endpoint exhibits an externally verifiable transport-security condition. The certificate Not After date is earlier than the scan time.",
         "summary": "The public certificate is expired, so browsers and clients will fail trust checks.",
         "severity": "high",
@@ -2165,7 +2486,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Traffic Interception",
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "The certificate Not After date is earlier than the scan time.",
@@ -2190,9 +2515,22 @@
         "validation": "A repeat external TLS scan no longer detects the condition.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Transport Layer Security Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -2203,15 +2541,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:09:43Z",
+        "lastSeenAt": "2026-11-28T15:09:43Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -2225,6 +2563,8 @@
       "id": "95330ed8-f275-5333-add8-20eb759a732d",
       "ragnarok": {
         "title": "TLS Certificate Expires Soon",
+        "weaknessId": "RGN-TLS-0005",
+        "weaknessType": "security-misconfiguration",
         "description": "The public TLS endpoint exhibits an externally verifiable transport-security condition. The public certificate expires within the configured warning threshold.",
         "summary": "The public certificate expires soon and risks outage if not renewed.",
         "severity": "low",
@@ -2292,7 +2632,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Traffic Interception",
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "The public certificate expires within the configured warning threshold.",
@@ -2317,9 +2661,22 @@
         "validation": "A repeat external TLS scan no longer detects the condition.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Transport Layer Security Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -2330,15 +2687,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:14:00Z",
+        "lastSeenAt": "2026-11-28T15:14:00Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -2352,6 +2709,8 @@
       "id": "d7172d1d-a324-5e65-9834-63bb55d4af8e",
       "ragnarok": {
         "title": "TLS Certificate Hostname Mismatch",
+        "weaknessId": "RGN-TLS-0006",
+        "weaknessType": "security-misconfiguration",
         "description": "The public TLS endpoint exhibits an externally verifiable transport-security condition. The requested hostname is not covered by the certificate SAN/CN values.",
         "summary": "The presented certificate does not match the requested hostname.",
         "severity": "medium",
@@ -2419,7 +2778,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Traffic Interception",
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "The requested hostname is not covered by the certificate SAN/CN values.",
@@ -2444,9 +2807,22 @@
         "validation": "A repeat external TLS scan no longer detects the condition.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Transport Layer Security Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -2457,15 +2833,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:17:17Z",
+        "lastSeenAt": "2026-11-28T15:17:17Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -2479,6 +2855,8 @@
       "id": "8f2e9e60-ba87-549d-9a8d-7182caf528b6",
       "ragnarok": {
         "title": "Incomplete TLS Certificate Chain",
+        "weaknessId": "RGN-TLS-0007",
+        "weaknessType": "security-misconfiguration",
         "description": "The public TLS endpoint exhibits an externally verifiable transport-security condition. Certificate-path validation fails because required intermediate certificate material is not presented.",
         "summary": "Clients that lack intermediate CAs will fail to validate this incomplete chain.",
         "severity": "medium",
@@ -2546,7 +2924,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Traffic Interception",
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "Certificate-path validation fails because required intermediate certificate material is not presented.",
@@ -2571,9 +2953,22 @@
         "validation": "A repeat external TLS scan no longer detects the condition.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Transport Layer Security Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -2584,15 +2979,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:21:34Z",
+        "lastSeenAt": "2026-11-28T15:21:34Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -2606,6 +3001,8 @@
       "id": "320978dd-f10e-54e2-a2ae-ca8cadadff5b",
       "ragnarok": {
         "title": "Weak TLS Certificate Public Key",
+        "weaknessId": "RGN-TLS-0008",
+        "weaknessType": "security-misconfiguration",
         "description": "The public TLS endpoint exhibits an externally verifiable transport-security condition. The certificate uses a public key below the configured cryptographic baseline.",
         "summary": "The certificate public key falls below current cryptographic strength guidance.",
         "severity": "medium",
@@ -2673,7 +3070,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Traffic Interception",
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "The certificate uses a public key below the configured cryptographic baseline.",
@@ -2698,9 +3099,22 @@
         "validation": "A repeat external TLS scan no longer detects the condition.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Transport Layer Security Cheat Sheet",
+            "url": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -2711,15 +3125,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:25:51Z",
+        "lastSeenAt": "2026-11-28T15:25:51Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -2733,6 +3147,8 @@
       "id": "3e561433-ee53-57a6-b2d9-4f9d65c1d624",
       "ragnarok": {
         "title": "HTTP Service Does Not Redirect to HTTPS",
+        "weaknessId": "RGN-WEB-0001",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. The HTTP endpoint serves content without redirecting the client to HTTPS.",
         "summary": "Cleartext HTTP remains available without forcing clients onto HTTPS.",
         "severity": "medium",
@@ -2796,7 +3212,10 @@
               "name": "Restricts and protects transmission of information"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "The HTTP endpoint serves content without redirecting the client to HTTPS.",
@@ -2822,9 +3241,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -2835,15 +3267,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:30:08Z",
+        "lastSeenAt": "2026-11-28T15:30:08Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -2857,6 +3289,8 @@
       "id": "2e63abbd-98a0-507b-a036-01dfb7546995",
       "ragnarok": {
         "title": "HSTS Header Not Present on HTTPS Endpoint",
+        "weaknessId": "RGN-WEB-0002",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. The HTTPS response does not include a Strict-Transport-Security header.",
         "summary": "Missing HSTS lets browsers fall back to cleartext HTTP on subsequent visits.",
         "severity": "low",
@@ -2920,7 +3354,10 @@
               "name": "Restricts and protects transmission of information"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "The HTTPS response does not include a Strict-Transport-Security header.",
@@ -2946,9 +3383,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -2959,15 +3409,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:33:25Z",
+        "lastSeenAt": "2026-11-28T15:33:25Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -2981,6 +3431,8 @@
       "id": "21fe399a-6865-5709-89df-7231034d8c28",
       "ragnarok": {
         "title": "Session Cookie Missing Secure Attribute",
+        "weaknessId": "RGN-WEB-0003",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. A session-like cookie returned over HTTPS does not include the Secure attribute.",
         "summary": "Session cookies can be sent over cleartext HTTP without the Secure attribute.",
         "severity": "medium",
@@ -3044,7 +3496,10 @@
               "name": "Restricts and protects transmission of information"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Session Hijacking"
+        ]
       },
       "evidence": {
         "summary": "A session-like cookie returned over HTTPS does not include the Secure attribute.",
@@ -3070,9 +3525,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -3083,15 +3551,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:37:42Z",
+        "lastSeenAt": "2026-11-28T15:37:42Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -3105,6 +3573,8 @@
       "id": "0b1ead68-c5e4-5d70-a668-66f7d5589e16",
       "ragnarok": {
         "title": "Session Cookie Missing HttpOnly Attribute",
+        "weaknessId": "RGN-WEB-0004",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. A session-like cookie does not include the HttpOnly attribute.",
         "summary": "Session cookies without HttpOnly are readable to XSS payloads in the browser.",
         "severity": "medium",
@@ -3172,7 +3642,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Session Hijacking"
+        ]
       },
       "evidence": {
         "summary": "A session-like cookie does not include the HttpOnly attribute.",
@@ -3198,9 +3671,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -3211,15 +3697,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:41:59Z",
+        "lastSeenAt": "2026-11-28T15:41:59Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -3233,6 +3719,8 @@
       "id": "0b566d47-4d13-57eb-869a-61d4bb8a8f92",
       "ragnarok": {
         "title": "Content Security Policy Header Missing",
+        "weaknessId": "RGN-WEB-0005",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. The public application response does not include a Content-Security-Policy header.",
         "summary": "No CSP header means the browser will not constrain script and resource loading.",
         "severity": "low",
@@ -3300,7 +3788,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Cross-Site Scripting"
+        ]
       },
       "evidence": {
         "summary": "The public application response does not include a Content-Security-Policy header.",
@@ -3326,9 +3817,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -3339,15 +3843,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:45:16Z",
+        "lastSeenAt": "2026-11-28T15:45:16Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -3361,6 +3865,8 @@
       "id": "991c3e99-2a80-5834-a01e-d7e56cebc6de",
       "ragnarok": {
         "title": "Web Server Version Information Disclosed",
+        "weaknessId": "RGN-WEB-0006",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. HTTP headers or response content disclose a specific web-server or framework version.",
         "summary": "Server banners disclose product/version details useful for targeted exploitation.",
         "severity": "info",
@@ -3428,7 +3934,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "HTTP headers or response content disclose a specific web-server or framework version.",
@@ -3454,9 +3963,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -3467,15 +3989,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:49:33Z",
+        "lastSeenAt": "2026-11-28T15:49:33Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -3489,6 +4011,8 @@
       "id": "923889f1-f3b3-5a89-96c5-945653474829",
       "ragnarok": {
         "title": "Directory Listing Enabled on Public Web Path",
+        "weaknessId": "RGN-WEB-0007",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. The server returns an automatically generated directory index to an unauthenticated client.",
         "summary": "Directory listing exposes file names and paths that should stay private.",
         "severity": "medium",
@@ -3556,7 +4080,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "The server returns an automatically generated directory index to an unauthenticated client.",
@@ -3582,9 +4109,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -3595,15 +4135,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:53:50Z",
+        "lastSeenAt": "2026-11-28T15:53:50Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -3617,6 +4157,8 @@
       "id": "e3775c33-56c7-5986-8d74-30e9e87bc4ac",
       "ragnarok": {
         "title": "Environment Configuration File Publicly Accessible",
+        "weaknessId": "RGN-WEB-0008",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. A .env-style configuration file is retrievable without authentication.",
         "summary": "A public environment file typically leaks API keys, DB passwords, and cloud credentials.",
         "severity": "critical",
@@ -3684,7 +4226,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Credential Exposure",
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "A .env-style configuration file is retrievable without authentication.",
@@ -3692,7 +4238,14 @@
         "matchedAt": "https://app.heimdall.demo/.env",
         "parameter": "443",
         "extractedResults": [],
-        "http": [],
+        "http": [
+          {
+            "title": "Configuration file returned without authentication",
+            "request": "GET /.env HTTP/1.1\nHost: app.heimdall.demo\nUser-Agent: Ragnarok-Scanner/2.1\nAccept: */*",
+            "response": "HTTP/1.1 200 OK\nContent-Type: text/plain\nContent-Length: 412\n\nAPP_ENV=production\nDB_HOST=db.internal\nDB_PASSWORD=Qx********\nAWS_SECRET_ACCESS_KEY=wJ********\n[... truncated ...]",
+            "timestamp": "2026-11-28T15:58:07Z"
+          }
+        ],
         "assessmentMethod": [
           "http-request"
         ]
@@ -3710,9 +4263,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -3723,15 +4289,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T15:58:07Z",
+        "lastSeenAt": "2026-11-28T15:58:07Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -3745,6 +4311,8 @@
       "id": "bf933c68-be65-52ba-9e29-17b64a4808b0",
       "ragnarok": {
         "title": "Git Repository Metadata Publicly Accessible",
+        "weaknessId": "RGN-WEB-0009",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. Git repository metadata is retrievable from the public web root.",
         "summary": "A public .git tree can disclose source, secrets, and deployment history.",
         "severity": "critical",
@@ -3812,7 +4380,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Source Code Disclosure",
+          "Credential Exposure"
+        ]
       },
       "evidence": {
         "summary": "Git repository metadata is retrievable from the public web root.",
@@ -3820,7 +4392,14 @@
         "matchedAt": "https://app.heimdall.demo/.git/HEAD",
         "parameter": "443",
         "extractedResults": [],
-        "http": [],
+        "http": [
+          {
+            "title": "Git HEAD reference retrievable from web root",
+            "request": "GET /.git/HEAD HTTP/1.1\nHost: app.heimdall.demo\nUser-Agent: Ragnarok-Scanner/2.1",
+            "response": "HTTP/1.1 200 OK\nContent-Type: text/plain\nContent-Length: 23\n\nref: refs/heads/main",
+            "timestamp": "2026-11-28T16:01:24Z"
+          }
+        ],
         "assessmentMethod": [
           "http-request"
         ]
@@ -3838,9 +4417,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -3851,15 +4443,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:01:24Z",
+        "lastSeenAt": "2026-11-28T16:01:24Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -3873,6 +4465,8 @@
       "id": "394fbb04-7f08-508b-bf50-5161d58bb494",
       "ragnarok": {
         "title": "Backup Archive Publicly Accessible",
+        "weaknessId": "RGN-WEB-0010",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. A backup/archive file is downloadable from a public web path without authentication.",
         "summary": "Downloadable backup archives often contain databases, configs, and credentials.",
         "severity": "critical",
@@ -3940,7 +4534,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Data Exposure"
+        ]
       },
       "evidence": {
         "summary": "A backup/archive file is downloadable from a public web path without authentication.",
@@ -3966,9 +4563,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -3979,15 +4589,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:05:41Z",
+        "lastSeenAt": "2026-11-28T16:05:41Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -4001,6 +4611,8 @@
       "id": "ee70cee7-d9d9-5b74-b280-772be19fcc60",
       "ragnarok": {
         "title": "Debug or Diagnostic Endpoint Publicly Accessible",
+        "weaknessId": "RGN-WEB-0011",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. A diagnostic endpoint exposes runtime or configuration information without authentication.",
         "summary": "Public debug endpoints can leak stack traces, env vars, and internal routes.",
         "severity": "high",
@@ -4068,7 +4680,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "A diagnostic endpoint exposes runtime or configuration information without authentication.",
@@ -4094,9 +4709,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -4107,15 +4735,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:09:58Z",
+        "lastSeenAt": "2026-11-28T16:09:58Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -4129,6 +4757,8 @@
       "id": "69fb6f10-d463-5835-a0a7-87c3018bfbe6",
       "ragnarok": {
         "title": "Administrative Web Interface Publicly Exposed",
+        "weaknessId": "RGN-WEB-0012",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. An administrative login interface is directly reachable from the public Internet.",
         "summary": "An Internet-reachable admin UI expands the authentication attack surface.",
         "severity": "medium",
@@ -4196,7 +4826,10 @@
               "name": "System boundary protection"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "An administrative login interface is directly reachable from the public Internet.",
@@ -4222,9 +4855,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -4235,15 +4881,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:13:15Z",
+        "lastSeenAt": "2026-11-28T16:13:15Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -4257,6 +4903,8 @@
       "id": "f23c61f6-4b89-5a4f-b2fc-fe8a87e3693b",
       "ragnarok": {
         "title": "API Documentation Publicly Accessible",
+        "weaknessId": "RGN-WEB-0013",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. Swagger/OpenAPI documentation is accessible without authentication on a production-facing host.",
         "summary": "Public API docs reveal endpoints and schemas useful for reconnaissance.",
         "severity": "info",
@@ -4324,7 +4972,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "Swagger/OpenAPI documentation is accessible without authentication on a production-facing host.",
@@ -4350,9 +5001,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -4363,15 +5027,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:17:32Z",
+        "lastSeenAt": "2026-11-28T16:17:32Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -4385,6 +5049,8 @@
       "id": "7644d7ac-a7ea-57ec-95f8-f2ae60445682",
       "ragnarok": {
         "title": "GraphQL Introspection Enabled on Public Endpoint",
+        "weaknessId": "RGN-WEB-0014",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. An unauthenticated GraphQL introspection query returns the application schema.",
         "summary": "GraphQL introspection exposes the full schema to unauthenticated clients.",
         "severity": "low",
@@ -4452,7 +5118,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "An unauthenticated GraphQL introspection query returns the application schema.",
@@ -4478,9 +5147,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -4491,15 +5173,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:21:49Z",
+        "lastSeenAt": "2026-11-28T16:21:49Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -4513,6 +5195,8 @@
       "id": "144f0893-7a62-5096-8a79-8619e3e1545c",
       "ragnarok": {
         "title": "DNS Zone Transfer Allowed by Authoritative Server",
+        "weaknessId": "RGN-DNS-0001",
+        "weaknessType": "security-misconfiguration",
         "description": "Public DNS testing identified an externally observable domain-security condition. An authoritative DNS server returned zone records to an unauthenticated AXFR request.",
         "summary": "AXFR against the authoritative server dumps the full zone to any Internet client.",
         "severity": "critical",
@@ -4580,7 +5264,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "An authoritative DNS server returned zone records to an unauthenticated AXFR request.",
@@ -4605,9 +5292,22 @@
         "validation": "External authoritative DNS queries no longer reproduce the condition, or the configuration is explicitly accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "ICANN: DNSSEC - What Is It and Why Is It Important?",
+            "url": "https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -4618,15 +5318,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:26:06Z",
+        "lastSeenAt": "2026-11-28T16:26:06Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -4640,6 +5340,8 @@
       "id": "37a99aea-9d51-5614-a62d-fba2dc49f425",
       "ragnarok": {
         "title": "Dangling CNAME Creates Potential Subdomain Takeover",
+        "weaknessId": "RGN-DNS-0002",
+        "weaknessType": "security-misconfiguration",
         "description": "Public DNS testing identified an externally observable domain-security condition. A subdomain points to an external service target that appears unclaimed; takeover eligibility requires provider-specific validation.",
         "summary": "A dangling CNAME can be claimed by an attacker for subdomain takeover.",
         "severity": "critical",
@@ -4707,7 +5409,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Domain Abuse",
+          "Phishing"
+        ]
       },
       "evidence": {
         "summary": "A subdomain points to an external service target that appears unclaimed; takeover eligibility requires provider-specific validation.",
@@ -4732,9 +5438,22 @@
         "validation": "External authoritative DNS queries no longer reproduce the condition, or the configuration is explicitly accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "ICANN: DNSSEC - What Is It and Why Is It Important?",
+            "url": "https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -4745,15 +5464,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:29:23Z",
+        "lastSeenAt": "2026-11-28T16:29:23Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -4767,6 +5486,8 @@
       "id": "c26f8daf-ac2a-5b36-b18c-3ecf9122c308",
       "ragnarok": {
         "title": "DNSSEC Not Enabled for Public Domain",
+        "weaknessId": "RGN-DNS-0003",
+        "weaknessType": "security-misconfiguration",
         "description": "Public DNS testing identified an externally observable domain-security condition. No valid DNSSEC chain of trust is published for the domain.",
         "summary": "Without DNSSEC, clients cannot cryptographically authenticate DNS answers.",
         "severity": "low",
@@ -4834,7 +5555,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Domain Abuse"
+        ]
       },
       "evidence": {
         "summary": "No valid DNSSEC chain of trust is published for the domain.",
@@ -4859,9 +5583,22 @@
         "validation": "External authoritative DNS queries no longer reproduce the condition, or the configuration is explicitly accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "ICANN: DNSSEC - What Is It and Why Is It Important?",
+            "url": "https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -4872,15 +5609,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:33:40Z",
+        "lastSeenAt": "2026-11-28T16:33:40Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -4894,6 +5631,8 @@
       "id": "9e44eff9-2ce0-5a71-a0f7-70e7285ab23d",
       "ragnarok": {
         "title": "Wildcard DNS Record Resolves Arbitrary Subdomains",
+        "weaknessId": "RGN-DNS-0004",
+        "weaknessType": "security-misconfiguration",
         "description": "Public DNS testing identified an externally observable domain-security condition. Random non-existent labels resolve because of a wildcard DNS record.",
         "summary": "Wildcard DNS makes every label resolve; noted for inventory and takeover monitoring.",
         "severity": "info",
@@ -4961,7 +5700,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Domain Abuse"
+        ]
       },
       "evidence": {
         "summary": "Random non-existent labels resolve because of a wildcard DNS record.",
@@ -4986,9 +5728,22 @@
         "validation": "External authoritative DNS queries no longer reproduce the condition, or the configuration is explicitly accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "ICANN: DNSSEC - What Is It and Why Is It Important?",
+            "url": "https://www.icann.org/resources/pages/dnssec-what-is-it-why-important-2019-03-05-en"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -4999,15 +5754,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:37:57Z",
+        "lastSeenAt": "2026-11-28T16:37:57Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -5021,6 +5776,8 @@
       "id": "34fa8eb2-f637-5fd5-81f9-259784b64a9e",
       "ragnarok": {
         "title": "SPF Record Missing",
+        "weaknessId": "RGN-EML-0001",
+        "weaknessType": "security-misconfiguration",
         "description": "External DNS/SMTP testing identified an email-security condition. No valid v=spf1 TXT record is published for the organizational domain.",
         "summary": "Missing SPF lets spoofed mail from the domain pass basic sender checks.",
         "severity": "medium",
@@ -5092,7 +5849,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Email Spoofing",
+          "Phishing"
+        ]
       },
       "evidence": {
         "summary": "No valid v=spf1 TXT record is published for the organizational domain.",
@@ -5118,9 +5879,26 @@
         "validation": "External DNS/SMTP testing confirms the intended policy or transport control is present and correctly enforced.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "DMARC.org Overview",
+            "url": "https://dmarc.org/overview/"
+          },
+          {
+            "title": "RFC 7208: Sender Policy Framework (SPF)",
+            "url": "https://www.rfc-editor.org/rfc/rfc7208"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -5131,15 +5909,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:41:14Z",
+        "lastSeenAt": "2026-11-28T16:41:14Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -5153,6 +5931,8 @@
       "id": "ec219249-c2e8-590e-9eac-8748fc905652",
       "ragnarok": {
         "title": "SPF Policy Is Overly Permissive",
+        "weaknessId": "RGN-EML-0002",
+        "weaknessType": "security-misconfiguration",
         "description": "External DNS/SMTP testing identified an email-security condition. The SPF policy authorizes arbitrary senders through an overly permissive mechanism.",
         "summary": "An overly permissive SPF policy weakens spoofing protections for the domain.",
         "severity": "high",
@@ -5224,7 +6004,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Email Spoofing",
+          "Phishing"
+        ]
       },
       "evidence": {
         "summary": "The SPF policy authorizes arbitrary senders through an overly permissive mechanism.",
@@ -5250,9 +6034,26 @@
         "validation": "External DNS/SMTP testing confirms the intended policy or transport control is present and correctly enforced.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "DMARC.org Overview",
+            "url": "https://dmarc.org/overview/"
+          },
+          {
+            "title": "RFC 7208: Sender Policy Framework (SPF)",
+            "url": "https://www.rfc-editor.org/rfc/rfc7208"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -5263,15 +6064,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:45:31Z",
+        "lastSeenAt": "2026-11-28T16:45:31Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -5285,6 +6086,8 @@
       "id": "4387670e-eb01-5dc5-9dd0-0cef923525f1",
       "ragnarok": {
         "title": "DMARC Record Missing",
+        "weaknessId": "RGN-EML-0003",
+        "weaknessType": "security-misconfiguration",
         "description": "External DNS/SMTP testing identified an email-security condition. No valid v=DMARC1 TXT policy is published at the DMARC record location.",
         "summary": "Without DMARC, receiving domains lack a policy for handling spoofed mail.",
         "severity": "medium",
@@ -5356,7 +6159,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Email Spoofing",
+          "Phishing"
+        ]
       },
       "evidence": {
         "summary": "No valid v=DMARC1 TXT policy is published at the DMARC record location.",
@@ -5382,9 +6189,26 @@
         "validation": "External DNS/SMTP testing confirms the intended policy or transport control is present and correctly enforced.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "DMARC.org Overview",
+            "url": "https://dmarc.org/overview/"
+          },
+          {
+            "title": "RFC 7208: Sender Policy Framework (SPF)",
+            "url": "https://www.rfc-editor.org/rfc/rfc7208"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -5395,15 +6219,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:49:48Z",
+        "lastSeenAt": "2026-11-28T16:49:48Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -5417,6 +6241,8 @@
       "id": "389d3286-d07d-50c1-89ef-43fda830c33c",
       "ragnarok": {
         "title": "DMARC Policy Provides Monitoring Only",
+        "weaknessId": "RGN-EML-0004",
+        "weaknessType": "security-misconfiguration",
         "description": "External DNS/SMTP testing identified an email-security condition. The DMARC policy uses p=none, which requests monitoring rather than quarantine or rejection.",
         "summary": "DMARC is monitor-only (p=none) and does not instruct receivers to reject spoofed mail.",
         "severity": "low",
@@ -5488,7 +6314,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Email Spoofing",
+          "Phishing"
+        ]
       },
       "evidence": {
         "summary": "The DMARC policy uses p=none, which requests monitoring rather than quarantine or rejection.",
@@ -5514,9 +6344,26 @@
         "validation": "External DNS/SMTP testing confirms the intended policy or transport control is present and correctly enforced.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "DMARC.org Overview",
+            "url": "https://dmarc.org/overview/"
+          },
+          {
+            "title": "RFC 7208: Sender Policy Framework (SPF)",
+            "url": "https://www.rfc-editor.org/rfc/rfc7208"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -5527,15 +6374,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:54:05Z",
+        "lastSeenAt": "2026-11-28T16:54:05Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -5549,6 +6396,8 @@
       "id": "83fc0085-1707-5a97-b2a3-5203ba1650ab",
       "ragnarok": {
         "title": "SMTP STARTTLS Not Supported",
+        "weaknessId": "RGN-EML-0005",
+        "weaknessType": "security-misconfiguration",
         "description": "External DNS/SMTP testing identified an email-security condition. The public SMTP service does not advertise STARTTLS.",
         "summary": "SMTP without STARTTLS sends mail credentials and content in cleartext.",
         "severity": "high",
@@ -5620,7 +6469,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Email Spoofing",
+          "Phishing"
+        ]
       },
       "evidence": {
         "summary": "The public SMTP service does not advertise STARTTLS.",
@@ -5646,9 +6499,26 @@
         "validation": "External DNS/SMTP testing confirms the intended policy or transport control is present and correctly enforced.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "DMARC.org Overview",
+            "url": "https://dmarc.org/overview/"
+          },
+          {
+            "title": "RFC 7208: Sender Policy Framework (SPF)",
+            "url": "https://www.rfc-editor.org/rfc/rfc7208"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -5659,15 +6529,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T16:57:22Z",
+        "lastSeenAt": "2026-11-28T16:57:22Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -5681,6 +6551,8 @@
       "id": "29f4b83c-a7eb-5435-818a-ab4d44375e3b",
       "ragnarok": {
         "title": "SMTP Service Supports Deprecated TLS",
+        "weaknessId": "RGN-EML-0006",
+        "weaknessType": "security-misconfiguration",
         "description": "External DNS/SMTP testing identified an email-security condition. The SMTP service accepts a deprecated TLS protocol during STARTTLS negotiation.",
         "summary": "The mail service still negotiates deprecated TLS versions for STARTTLS.",
         "severity": "medium",
@@ -5752,7 +6624,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Email Spoofing",
+          "Phishing"
+        ]
       },
       "evidence": {
         "summary": "The SMTP service accepts a deprecated TLS protocol during STARTTLS negotiation.",
@@ -5778,9 +6654,26 @@
         "validation": "External DNS/SMTP testing confirms the intended policy or transport control is present and correctly enforced.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "DMARC.org Overview",
+            "url": "https://dmarc.org/overview/"
+          },
+          {
+            "title": "RFC 7208: Sender Policy Framework (SPF)",
+            "url": "https://www.rfc-editor.org/rfc/rfc7208"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -5791,15 +6684,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T17:01:39Z",
+        "lastSeenAt": "2026-11-28T17:01:39Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -5813,6 +6706,8 @@
       "id": "2a9c9288-1ef0-5ca4-b3b9-45d8c795030f",
       "ragnarok": {
         "title": "Open SMTP Relay Detected",
+        "weaknessId": "RGN-EML-0007",
+        "weaknessType": "security-misconfiguration",
         "description": "External DNS/SMTP testing identified an email-security condition. A controlled unauthenticated relay test for non-local sender and recipient was accepted.",
         "summary": "An open SMTP relay can be abused to send phishing and spam as your domain.",
         "severity": "critical",
@@ -5884,7 +6779,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Email Spoofing",
+          "Spam Abuse"
+        ]
       },
       "evidence": {
         "summary": "A controlled unauthenticated relay test for non-local sender and recipient was accepted.",
@@ -5910,9 +6809,26 @@
         "validation": "External DNS/SMTP testing confirms the intended policy or transport control is present and correctly enforced.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "DMARC.org Overview",
+            "url": "https://dmarc.org/overview/"
+          },
+          {
+            "title": "RFC 7208: Sender Policy Framework (SPF)",
+            "url": "https://www.rfc-editor.org/rfc/rfc7208"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -5923,15 +6839,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T17:05:56Z",
+        "lastSeenAt": "2026-11-28T17:05:56Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -5945,6 +6861,8 @@
       "id": "89110cc9-6e1b-540e-8a77-a2bfce307a0a",
       "ragnarok": {
         "title": "Default Web Server Page Exposed",
+        "weaknessId": "RGN-WEB-0015",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. A recognizable default vendor/server landing page is publicly accessible.",
         "summary": "A default server page confirms a live host and aids inventory without proving a flaw.",
         "severity": "info",
@@ -6012,7 +6930,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "A recognizable default vendor/server landing page is publicly accessible.",
@@ -6038,9 +6959,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -6051,15 +6985,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T17:09:13Z",
+        "lastSeenAt": "2026-11-28T17:09:13Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -6073,6 +7007,8 @@
       "id": "a1036fa9-823f-5848-bc8c-c6cb6abd9b1a",
       "ragnarok": {
         "title": "Server Status Endpoint Publicly Accessible",
+        "weaknessId": "RGN-WEB-0016",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. A server-status or metrics-style endpoint exposes operational information without authentication.",
         "summary": "Public server-status pages leak request volume, vhosts, and worker details.",
         "severity": "medium",
@@ -6140,7 +7076,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "A server-status or metrics-style endpoint exposes operational information without authentication.",
@@ -6166,9 +7105,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -6179,15 +7131,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T17:13:30Z",
+        "lastSeenAt": "2026-11-28T17:13:30Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -6201,6 +7153,8 @@
       "id": "ee89200c-2531-5ab6-9b5d-087bf3abcd67",
       "ragnarok": {
         "title": "Sensitive Source Map File Publicly Accessible",
+        "weaknessId": "RGN-WEB-0017",
+        "weaknessType": "security-misconfiguration",
         "description": "An unauthenticated external HTTP request identified a public web-security or information-exposure condition. A production source-map file is publicly retrievable and exposes original source metadata.",
         "summary": "Public source maps can reconstruct original application source code.",
         "severity": "medium",
@@ -6268,7 +7222,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Information Disclosure"
+        ]
       },
       "evidence": {
         "summary": "A production source-map file is publicly retrievable and exposes original source metadata.",
@@ -6294,9 +7251,22 @@
         "validation": "The affected path or behavior is no longer exposed to an unauthenticated external client, unless explicitly intended and accepted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -6307,15 +7277,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T17:17:47Z",
+        "lastSeenAt": "2026-11-28T17:17:47Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -6329,6 +7299,8 @@
       "id": "3c74ac30-b149-57ec-823d-6e7b2c900c2f",
       "ragnarok": {
         "title": "Public Service Appears to Run a Version Associated With a Known Vulnerability",
+        "weaknessId": "RGN-VUL-0001",
+        "weaknessType": "vulnerability",
         "description": "Remote fingerprinting identifies a product/version associated with a known CVE; exploitability and backported patches cannot be confirmed externally.",
         "summary": "Remote fingerprinting ties the service to a version associated with a known CVE.",
         "severity": "medium",
@@ -6392,7 +7364,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Remote Code Execution"
+        ]
       },
       "evidence": {
         "summary": "Remote fingerprinting identifies a product/version associated with a known CVE; exploitability and backported patches cannot be confirmed externally.",
@@ -6420,9 +7395,22 @@
         "validation": "Owner-provided version evidence or authenticated validation confirms the service is not affected, or a re-scan confirms the vulnerable version is no longer exposed.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "CISA Known Exploited Vulnerabilities Catalog",
+            "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -6433,15 +7421,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T17:22:04Z",
+        "lastSeenAt": "2026-11-28T17:22:04Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": false,
         "labels": {
@@ -6455,6 +7443,8 @@
       "id": "6e41926b-45f8-5337-83fe-714c01d299a8",
       "ragnarok": {
         "title": "Unauthenticated Jenkins Script Console Exposed to the Internet",
+        "weaknessId": "RGN-WEB-0018",
+        "weaknessType": "vulnerability",
         "description": "The Jenkins Script Console (/script) responds without authentication from an untrusted Internet vantage point, allowing arbitrary Groovy execution on the controller.",
         "summary": "Public Jenkins Script Console equates to remote code execution on the CI controller.",
         "severity": "critical",
@@ -6534,7 +7524,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Remote Code Execution",
+          "Supply-Chain Compromise"
+        ]
       },
       "evidence": {
         "summary": "Public Jenkins Script Console equates to remote code execution on the CI controller. HTTP 200 from /script without Authentication header",
@@ -6545,7 +7539,14 @@
           "HTTP 200 from /script without Authentication header",
           "X-Jenkins: 2.414.1"
         ],
-        "http": [],
+        "http": [
+          {
+            "title": "Script Console reachable without credentials",
+            "request": "GET /script HTTP/1.1\nHost: ci.heimdall.demo\nUser-Agent: Ragnarok-Scanner/2.1",
+            "response": "HTTP/1.1 200 OK\nX-Jenkins: 2.414.1\nContent-Type: text/html;charset=utf-8\n\n<title>Script Console [Jenkins]</title>\n[... truncated ...]",
+            "timestamp": "2026-11-28T17:25:21Z"
+          }
+        ],
         "assessmentMethod": [
           "http-get",
           "http-probe",
@@ -6565,9 +7566,22 @@
         "validation": "Unauthenticated requests to /script return 401/403 or the host is unreachable from the Internet.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -6578,15 +7592,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T17:25:21Z",
+        "lastSeenAt": "2026-11-28T17:25:21Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": true,
         "labels": {
@@ -6600,6 +7614,8 @@
       "id": "614b29c6-c3e2-5098-9e31-9a6db9e215e3",
       "ragnarok": {
         "title": "Kubernetes API Allows Anonymous Auth Review",
+        "weaknessId": "RGN-NET-0014",
+        "weaknessType": "vulnerability",
         "description": "The publicly reachable Kubernetes API accepts anonymous SubjectAccessReview requests and returns authorization decisions, indicating anonymous access is enabled on the apiserver.",
         "summary": "Anonymous access on a public Kubernetes API is a cluster-compromise class finding.",
         "severity": "critical",
@@ -6674,7 +7690,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Unauthorized Access",
+          "Cluster Compromise"
+        ]
       },
       "evidence": {
         "summary": "Anonymous access on a public Kubernetes API is a cluster-compromise class finding. TLS handshake succeeded on :6443",
@@ -6705,9 +7725,22 @@
         "validation": "External unauthenticated requests to the apiserver fail closed; the endpoint is not Internet-reachable.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "NIST SP 800-41 Rev. 1: Guidelines on Firewalls and Firewall Policy",
+            "url": "https://csrc.nist.gov/pubs/sp/800/41/r1/final"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -6718,15 +7751,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T17:29:38Z",
+        "lastSeenAt": "2026-11-28T17:29:38Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": true,
         "labels": {
@@ -6740,6 +7773,8 @@
       "id": "79056039-3415-5355-9770-76f41eadef6b",
       "ragnarok": {
         "title": "Public Object Storage Bucket Lists Sensitive Objects",
+        "weaknessId": "RGN-WEB-0019",
+        "weaknessType": "vulnerability",
         "description": "A cloud object-storage bucket associated with the domain permits unauthenticated listing and download of objects that include database dumps and configuration archives.",
         "summary": "World-readable cloud storage is exposing database dumps and configuration archives.",
         "severity": "critical",
@@ -6819,7 +7854,10 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Data Exposure"
+        ]
       },
       "evidence": {
         "summary": "World-readable cloud storage is exposing database dumps and configuration archives. XML ListBucketResult returned without credentials",
@@ -6849,9 +7887,22 @@
         "validation": "Unauthenticated ListBucket/GetObject requests are denied; sensitive objects are removed or encrypted.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -6862,15 +7913,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T17:33:55Z",
+        "lastSeenAt": "2026-11-28T17:33:55Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": true,
         "labels": {
@@ -6884,6 +7935,8 @@
       "id": "b96cd1ab-317a-5965-a8dc-e9b8773aac66",
       "ragnarok": {
         "title": "Admin Portal Accepts Default Vendor Credentials",
+        "weaknessId": "RGN-WEB-0020",
+        "weaknessType": "vulnerability",
         "description": "The public administrative portal at admin.heimdall.demo accepted a documented vendor default username/password combination during unauthenticated external testing.",
         "summary": "Default vendor credentials work on the Internet-facing admin portal.",
         "severity": "critical",
@@ -6963,7 +8016,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Unauthorized Access",
+          "Account Takeover"
+        ]
       },
       "evidence": {
         "summary": "Default vendor credentials work on the Internet-facing admin portal. Login succeeded with vendor-default credentials (demo only; password not retained)",
@@ -6992,9 +8049,22 @@
         "validation": "Default credentials are rejected; admin UI is not broadly Internet-reachable without strong auth.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -7005,15 +8075,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T17:37:12Z",
+        "lastSeenAt": "2026-11-28T17:37:12Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": true,
         "labels": {
@@ -7027,6 +8097,8 @@
       "id": "22d8cfbf-38d7-503c-9619-1db20f17445d",
       "ragnarok": {
         "title": "Unauthenticated Database Dump Endpoint Publicly Accessible",
+        "weaknessId": "RGN-WEB-0021",
+        "weaknessType": "vulnerability",
         "description": "An HTTP endpoint under db.heimdall.demo returns a downloadable SQL dump without authentication, exposing schema and row data to any Internet client.",
         "summary": "A public URL serves a full SQL database dump without authentication.",
         "severity": "critical",
@@ -7106,7 +8178,11 @@
               "name": "Detects and monitors vulnerabilities and configuration changes"
             }
           ]
-        }
+        },
+        "impactTypes": [
+          "Data Exposure",
+          "Credential Exposure"
+        ]
       },
       "evidence": {
         "summary": "A public URL serves a full SQL database dump without authentication. HTTP 200 application/sql",
@@ -7118,7 +8194,14 @@
           "Content-Length: 48211903",
           "Header comments reference database heimdall_prod"
         ],
-        "http": [],
+        "http": [
+          {
+            "title": "SQL dump served to an unauthenticated client",
+            "request": "HEAD /exports/latest.sql HTTP/1.1\nHost: db.heimdall.demo\nUser-Agent: Ragnarok-Scanner/2.1",
+            "response": "HTTP/1.1 200 OK\nContent-Type: application/sql\nContent-Length: 48211903",
+            "timestamp": "2026-11-28T17:41:29Z"
+          }
+        ],
         "assessmentMethod": [
           "http-get"
         ]
@@ -7136,9 +8219,22 @@
         "validation": "Unauthenticated requests for the dump path fail; no alternate public mirrors remain.",
         "priorityRationale": "The condition is externally observable and can provide defensible technical evidence relevant to the mapped controls, while the final compliance conclusion still requires organizational context.",
         "references": [
-          "ISO/IEC 27001:2022",
-          "ISO/IEC 27002:2022",
-          "AICPA 2017 Trust Services Criteria (revised points of focus 2022)"
+          {
+            "title": "OWASP Secure Headers Project",
+            "url": "https://owasp.org/www-project-secure-headers/"
+          },
+          {
+            "title": "ISO/IEC 27001:2022 Information security management systems",
+            "url": "https://www.iso.org/standard/27001"
+          },
+          {
+            "title": "ISO/IEC 27002:2022 Information security controls",
+            "url": "https://www.iso.org/standard/75652.html"
+          },
+          {
+            "title": "AICPA 2017 Trust Services Criteria (revised points of focus 2022)",
+            "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022"
+          }
         ]
       },
       "assessment": {
@@ -7149,15 +8245,15 @@
         "riskAcceptance": null
       },
       "timestamps": {
-        "firstSeenAt": null,
-        "lastSeenAt": null,
+        "firstSeenAt": "2026-11-28T17:41:29Z",
+        "lastSeenAt": "2026-11-28T17:41:29Z",
         "createdAt": null,
         "updatedAt": null,
         "resolvedAt": null
       },
       "raw": null,
       "metadata": {
-        "schemaVersion": "2.0.0",
+        "schemaVersion": "2.1.0",
         "normalizedBy": "ragnarok",
         "synthetic": true,
         "labels": {
@@ -7263,7 +8359,7 @@
         ],
         "secretKind": "hash",
         "algorithm": "SHA-1 (unsalted)",
-        "secret": "5baa61e4c9b93f3f\u2026",
+        "secret": "5baa61e4c9b93f3f…",
         "severity": "critical",
         "notes": "Corporate admin mailbox credential material observed in a large combo list."
       },
@@ -7281,7 +8377,7 @@
         ],
         "secretKind": "plaintext",
         "algorithm": null,
-        "secret": "Sp\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u202223",
+        "secret": "Sp••••••••23",
         "severity": "critical",
         "notes": "Cleartext password reuse risk against SSO and finance systems."
       },
@@ -7298,7 +8394,7 @@
         ],
         "secretKind": "hash",
         "algorithm": "MD5 (WordPress portable)",
-        "secret": "$P$Bp.ZDNMM98\u2026",
+        "secret": "$P$Bp.ZDNMM98…",
         "severity": "high",
         "notes": "Username tied to public CMS login paths under heimdall.demo."
       },
@@ -7315,7 +8411,7 @@
         ],
         "secretKind": "hash",
         "algorithm": "bcrypt (cost 10)",
-        "secret": "$2y$10$N9qo8uIO\u2026",
+        "secret": "$2y$10$N9qo8uIO…",
         "severity": "high",
         "notes": null
       },
@@ -7332,7 +8428,7 @@
         ],
         "secretKind": "plaintext",
         "algorithm": null,
-        "secret": "Ba\u2022\u2022\u2022\u2022\u2022\u20222019",
+        "secret": "Ba••••••2019",
         "severity": "critical",
         "notes": "Service account password appears in a VPN appliance dump; treat as active until rotated."
       },
@@ -7350,7 +8446,7 @@
         ],
         "secretKind": "hash",
         "algorithm": "SHA-1 (unsalted)",
-        "secret": "b1b3773a05c0ed01\u2026",
+        "secret": "b1b3773a05c0ed01…",
         "severity": "medium",
         "notes": "Personal breach of a corporate mailbox; password-reuse risk remains."
       },
@@ -7367,7 +8463,7 @@
         ],
         "secretKind": "plaintext",
         "algorithm": null,
-        "secret": "de\u2022\u2022\u2022\u2022\u2022\u2022!",
+        "secret": "de••••••!",
         "severity": "critical",
         "notes": "Includes an API token fragment; rotate SCM and CI tokens immediately."
       }

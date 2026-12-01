@@ -1,0 +1,46 @@
+{% extends "layouts/base.njk" %}
+{% import "partials/macros.njk" as ui %}
+
+{% block content %}
+{% include "partials/toc.njk" %}
+
+<main class="body">
+  <section class="chapter page-start">
+    {{ ui.heading(vm.headings.exec, 'h1') }}
+    {% include "partials/summary-overview.njk" %}
+    {% include "partials/top-weaknesses.njk" %}
+    {% include "partials/identities.njk" %}
+  </section>
+
+  <section class="chapter page-start">
+    {{ ui.heading(vm.headings.findings, 'h1') }}
+    {% if vm.headings.scope %}{% include "partials/scope.njk" %}{% endif %}
+    {% include "partials/weakness-summary.njk" %}
+  </section>
+
+  <section class="chapter page-start">
+    {{ ui.heading(vm.headings.weaknessDetails, 'h2') }}
+    {% for w in vm.weaknesses %}
+      {% include "partials/weakness-detail.njk" %}
+    {% endfor %}
+  </section>
+
+  {% if vm.headings.compliance %}
+  <section class="chapter">
+    {% include "partials/compliance.njk" %}
+  </section>
+  {% endif %}
+
+  {% if vm.headings.darkWeb %}
+  <section class="chapter">
+    {% include "partials/darkweb.njk" %}
+  </section>
+  {% endif %}
+
+  <section class="chapter page-start">
+    {{ ui.heading(vm.headings.appendices, 'h1') }}
+    {% if vm.headings.assets %}{% include "partials/appendix-assets.njk" %}{% endif %}
+    {% include "partials/methodology.njk" %}
+  </section>
+</main>
+{% endblock %}

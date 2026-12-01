@@ -8,11 +8,15 @@
   },
   "scripts": {
     "generate": "node generate-report.js",
-    "generate:sample": "node generate-report.js ./samples/sample_report.json ./output/security-assessment.pdf --html ./output/debug-report.html",
-    "postinstall": "npx playwright install chromium"
+    "demo:pdf": "node generate-report.js ./samples/sample_report.json ./output",
+    "demo:pdf-json": "node generate-report.js ./samples/sample_report.json ./output --json ./output/security-assessment.json",
+    "demo:executive": "node generate-report.js ./samples/sample_report.json ./output --only executive",
+    "postinstall": "playwright install chromium"
   },
+  "packageManager": "pnpm@12.23.0",
   "engines": {
-    "node": ">=18"
+    "node": ">=18",
+    "pnpm": ">=10"
   },
   "keywords": [
     "ragnarok",
@@ -23,7 +27,9 @@
   "license": "UNLICENSED",
   "dependencies": {
     "@fontsource/inter": "^5.2.5",
+    "@pdf-lib/fontkit": "^1.1.1",
     "nunjucks": "^3.2.4",
+    "pdf-lib": "^1.17.1",
     "playwright": "^1.51.0"
   }
 }

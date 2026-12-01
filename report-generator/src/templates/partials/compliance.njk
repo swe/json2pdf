@@ -1,0 +1,31 @@
+{% import "partials/macros.njk" as ui %}
+{{ ui.heading(vm.headings.compliance, 'h1', 'page-start') }}
+<p>Control relevance aggregated from finding mappings. These counts do not constitute audit pass or fail results.</p>
+
+{% for fw in vm.report.frameworkOverview %}
+<div class="framework-block">
+  <h3 class="sub-heading">{{ fw.name }}</h3>
+  <p class="tiny muted">{% if fw.mappingBasis %}{{ fw.mappingBasis }} · {% endif %}{{ fw.totalMappedFindings }} mapped findings</p>
+  <table class="rtable dense">
+    <thead>
+      <tr><th>Control</th><th>Name</th><th class="num">Findings</th><th class="num">Crit</th><th class="num">High</th><th class="num">Med</th></tr>
+    </thead>
+    <tbody>
+      {% for c in fw.controls %}
+      <tr>
+        <td class="mono">{{ c.id }}</td>
+        <td class="wrap">{{ c.name or '—' }}</td>
+        <td class="num">{{ c.findingCount }}</td>
+        <td class="num">{{ c.severityCounts.critical }}</td>
+        <td class="num">{{ c.severityCounts.high }}</td>
+        <td class="num">{{ c.severityCounts.medium }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endfor %}
+
+<div class="note-box">
+  Framework mappings indicate relevance to referenced controls and criteria. They are not formal conclusions of nonconformity, exception, or control ineffectiveness unless explicitly stated in the source assessment fields.
+</div>

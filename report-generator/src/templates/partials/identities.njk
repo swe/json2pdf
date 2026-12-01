@@ -1,0 +1,22 @@
+{% import "partials/macros.njk" as ui %}
+{% set idv = vm.summary.identities %}
+{% if idv.present %}
+<div class="avoid-break">
+{{ ui.heading(vm.headings.identities, 'h2') }}
+<div class="identities">
+  <div class="identity-list">
+    {% for e in idv.rows %}
+    <div class="identity">
+      <div class="identity-sev sev-text-{{ e.severity | severityClass }}">{{ e.severityLabel | upper }}</div>
+      <div>
+        <div class="identity-name mono">{{ e.identity }}</div>
+        <div class="tiny muted">{{ e.source }}{% if e.breachedAtLabel %} · {{ e.breachedAtLabel }}{% endif %}{% if e.secretKind %} · {{ e.secretKind }}{% endif %}</div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="identity-chart">{{ idv.donutSvg | safe }}</div>
+</div>
+<p>Dark-web monitoring found <strong>{{ idv.accounts }} exposed accounts</strong> across <strong>{{ idv.sources }} sources</strong>, including <strong>{{ idv.plaintext }}</strong> with plaintext secrets. These are indicators that need validation; they do not by themselves prove an active compromise.</p>
+</div>
+{% endif %}

@@ -1,0 +1,29 @@
+{% import "partials/macros.njk" as ui %}
+<table class="rtable owner-table">
+  <thead>
+    <tr>
+      <th>Owner</th>
+      <th class="num">Crit</th>
+      <th class="num">High</th>
+      <th class="num">Med</th>
+      <th class="num">Low</th>
+      <th class="num">Info</th>
+      <th class="num">Total</th>
+      <th>Start with</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in vm.ownerPlan %}
+    <tr>
+      <td><strong>{{ r.owner }}</strong></td>
+      <td class="num{% if r.counts.critical %} sev-text-critical strong{% endif %}">{{ r.counts.critical }}</td>
+      <td class="num{% if r.counts.high %} sev-text-high strong{% endif %}">{{ r.counts.high }}</td>
+      <td class="num">{{ r.counts.medium }}</td>
+      <td class="num">{{ r.counts.low }}</td>
+      <td class="num">{{ r.counts.info }}</td>
+      <td class="num strong">{{ r.total }}</td>
+      <td class="wrap small">{{ r.topTitle }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

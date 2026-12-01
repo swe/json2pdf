@@ -1,0 +1,41 @@
+{% import "partials/macros.njk" as ui %}
+{% set dw = vm.report.darkWeb %}
+{{ ui.heading(vm.headings.darkWeb, 'h1', 'page-start') }}
+<p>{% if dw.query %}Observations related to <span class="mono">{{ dw.query }}</span>. {% endif %}Dark-web observations are indicators requiring validation and do not independently prove active compromise.</p>
+
+{% if dw.summary %}
+<div class="kpi-tiles small">
+  {% if dw.summary.accounts !== null %}<div class="kpi-tile"><div class="kpi-top"><span class="kpi-value">{{ dw.summary.accounts }}</span></div><div class="kpi-label">Accounts</div></div>{% endif %}
+  {% if dw.summary.sources !== null %}<div class="kpi-tile"><div class="kpi-top"><span class="kpi-value">{{ dw.summary.sources }}</span></div><div class="kpi-label">Sources</div></div>{% endif %}
+  {% if dw.summary.plaintext !== null %}<div class="kpi-tile accent"><div class="kpi-top"><span class="kpi-value">{{ dw.summary.plaintext }}</span></div><div class="kpi-label">Plaintext</div></div>{% endif %}
+  {% if dw.summary.hashed !== null %}<div class="kpi-tile"><div class="kpi-top"><span class="kpi-value">{{ dw.summary.hashed }}</span></div><div class="kpi-label">Hashed</div></div>{% endif %}
+</div>
+{% endif %}
+
+{% if dw.exposures.length %}
+<table class="rtable dense">
+  <thead>
+    <tr><th>ID</th><th>Identity</th><th>Source</th><th>Date</th><th>Secret</th><th>Exposed</th><th class="right">Severity</th></tr>
+  </thead>
+  <tbody>
+    {% for e in dw.exposures %}
+    <tr class="avoid-break">
+      <td class="mono nowrap">{{ e.id or '—' }}</td>
+      <td><div class="mono wrap-word">{{ e.identity }}</div>{% if e.identityKind %}<div class="tiny muted">{{ e.identityKind }}</div>{% endif %}</td>
+      <td class="wrap-word">{{ e.source or '—' }}</td>
+      <td class="mono nowrap">{{ e.breachedAtLabel or '—' }}</td>
+      <td>{% if e.secret %}<div class="mono wrap">{{ e.secret }}</div>{% endif %}{% if e.secretKind or e.algorithm %}<div class="tiny muted">{{ e.secretKind }}{% if e.algorithm %} · {{ e.algorithm }}{% endif %}</div>{% endif %}</td>
+      <td class="wrap small">{{ e.exposed | join(', ') if e.exposed.length else '—' }}</td>
+      <td class="right">{{ ui.pill(e.severity, e.severityLabel) }}</td>
+    </tr>
+    {% if e.notes %}
+    <tr class="note-row"><td></td><td colspan="6" class="small muted">{{ e.notes }}</td></tr>
+    {% endif %}
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<div class="note-box">
+  Secrets shown here are redacted or truncated as provided by the source. Treat all dark-web material as untrusted indicators pending organizational validation.
+</div>

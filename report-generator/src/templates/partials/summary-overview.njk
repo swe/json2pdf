@@ -1,0 +1,17 @@
+{% import "partials/macros.njk" as ui %}
+{% set s = vm.summary %}
+{{ ui.heading(vm.headings.summary, 'h2') }}
+{{ ui.metaCard(s.metaItems) }}
+{{ ui.kpiTiles(s.tiles) }}
+
+<div class="exposure avoid-break">
+  <div class="exposure-text">
+    <h3 class="exposure-title">Overall Exposure Level: <span style="color: {{ s.exposure.color }};">{{ s.exposure.label }}</span></h3>
+    <p>{% if s.exposure.rationaleIsHtml %}{{ s.exposure.rationaleHtml | safe }}{% else %}{{ s.exposure.rationaleHtml }}{% endif %}</p>
+    <p>To reduce the exposure level, remediate the critical and high severity weaknesses first, starting with those listed under Top Weaknesses.</p>
+    {% if s.exposure.derived %}
+    <p class="tiny muted">Exposure level derived from finding severities and risk scores.</p>
+    {% endif %}
+  </div>
+  <div class="exposure-gauge">{{ s.exposure.gaugeSvg | safe }}</div>
+</div>

@@ -1,0 +1,36 @@
+{% import "partials/macros.njk" as ui %}
+{% set k = vm.report.kpis %}
+{{ ui.heading(vm.headings.weaknessSummary, 'h2') }}
+<p>The assessment identified <strong>{{ vm.weaknesses.length }} distinct weaknesses</strong> across <strong>{{ k.total }} findings</strong>: {{ k.critical }} critical, {{ k.high }} high, {{ k.medium }} medium, {{ k.low }} low and {{ k.info }} informational.</p>
+<table class="rtable weakness-table">
+  <colgroup>
+    <col style="width: 12mm" />
+    {% if vm.hasFirstSeen %}<col style="width: 27mm" />{% endif %}
+    <col />
+    <col style="width: 25mm" />
+    {% if vm.hasType %}<col style="width: 27mm" />{% endif %}
+    <col style="width: 25mm" />
+  </colgroup>
+  <thead>
+    <tr>
+      <th class="num">Count</th>
+      {% if vm.hasFirstSeen %}<th>First Seen</th>{% endif %}
+      <th>Name</th>
+      <th>Weakness ID</th>
+      {% if vm.hasType %}<th>Type</th>{% endif %}
+      <th class="right">Severity</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for w in vm.weaknesses %}
+    <tr>
+      <td class="num">{{ w.count }}</td>
+      {% if vm.hasFirstSeen %}<td class="small">{{ w.firstSeenLabel or '—' }}</td>{% endif %}
+      <td class="wrap"><a class="plain-link" href="#{{ w.anchor }}">{{ w.title }}</a></td>
+      <td class="mono tiny nowrap">{{ w.id }}</td>
+      {% if vm.hasType %}<td class="tiny">{{ w.typeLabel or '—' }}</td>{% endif %}
+      <td class="right">{{ ui.pill(w.severity, w.severityLabel, w.riskScoreLabel) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

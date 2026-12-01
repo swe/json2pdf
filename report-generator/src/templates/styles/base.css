@@ -1,0 +1,76 @@
+/* Page box: footers are stamped into the bottom margin after rendering. */
+@page {
+  size: A4;
+  margin: 18mm 17mm 22mm 17mm;
+}
+
+@page :first {
+  margin: 0;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  color: var(--text);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  font-feature-settings: "tnum" 0, "cv11" 1;
+}
+
+p { margin: 0 0 2.4mm; orphans: 3; widows: 3; }
+a { color: var(--cobalt); text-decoration: none; }
+strong, .strong { font-weight: 600; color: var(--text-strong); }
+img { max-width: 100%; }
+
+.mono { font-family: var(--font-mono); font-size: 0.92em; }
+.muted { color: var(--text-muted); }
+.small { font-size: var(--fs-small); }
+.tiny { font-size: var(--fs-tiny); }
+.caps { text-transform: uppercase; letter-spacing: 0.03em; }
+.wrap { overflow-wrap: anywhere; word-break: break-word; }
+.wrap-word { overflow-wrap: break-word; }
+.right { text-align: right; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.page-start { break-before: page; }
+.avoid-break { break-inside: avoid; }
+.keep-next { break-after: avoid; }
+
+.heading {
+  color: var(--text-strong);
+  font-weight: 700;
+  line-height: 1.25;
+  break-after: avoid;
+}
+.heading-num { color: var(--primary); }
+
+h1.heading { font-size: var(--fs-h1); margin: 0 0 5mm; letter-spacing: -0.01em; }
+h2.heading { font-size: var(--fs-h2); margin: 7mm 0 3mm; }
+h3.heading { font-size: var(--fs-h3); margin: 0; }
+h1.heading + h2.heading { margin-top: 2mm; }
+.chapter > h2.heading:first-child { margin-top: 0; }
+
+h4 {
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  color: var(--cobalt);
+  margin: 5mm 0 2mm;
+  break-after: avoid;
+}
+
+.sub-heading {
+  font-size: 11pt;
+  font-weight: 700;
+  color: var(--text-strong);
+  margin: 5mm 0 1.5mm;
+  break-after: avoid;
+}

@@ -1,0 +1,14 @@
+<section class="toc page-start" aria-label="Table of contents">
+  <h1 class="toc-title">Table of Contents</h1>
+  {% for e in vm.toc %}
+    {% if e.isGroup %}
+    <div class="toc-group"><span class="sev-text-{{ e.severity | severityClass }}">{{ e.label | upper }}</span> Severity</div>
+    {% else %}
+    <a class="toc-row toc-l{{ e.level }}{% if vm.kind == 'fixes' and e.severity %} toc-indented{% endif %}" href="#{{ e.id }}">
+      <span class="toc-text">{% if e.number %}<span class="toc-num">{{ e.number }}{% if e.level == 1 %}.{% endif %}</span>{% endif %}{{ e.title }}</span>
+      <span class="toc-leader"></span>
+      <span class="toc-page">{{ pageOf(e.id) }}</span>
+    </a>
+    {% endif %}
+  {% endfor %}
+</section>

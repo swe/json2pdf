@@ -99,6 +99,30 @@ function formatDate(value, options = {}) {
   return fmt.format(date);
 }
 
+function formatDateTime(value) {
+  if (!isPresent(value)) return null;
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return safeText(value);
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    day: 'numeric',
+    year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'UTC',
+    timeZoneName: 'short'
+  }).format(date);
+}
+
+function formatDuration(totalSeconds) {
+  if (!isPresent(totalSeconds) || Number.isNaN(Number(totalSeconds))) return null;
+  const s = Math.max(0, Math.round(Number(totalSeconds)));
+  const h = Math.floor(s / 3600);
+  const m = Math.floor((s % 3600) / 60);
+  const sec = s % 60;
+  return [h ? `${h}h` : '', m || h ? `${m}m` : '', `${sec}s`].filter(Boolean).join(' ');
+}
+
 function formatShortDate(value) {
   if (!isPresent(value)) return null;
   const date = new Date(value);
@@ -226,6 +250,8 @@ module.exports = {
   severityLabel,
   formatStatus,
   formatDate,
+  formatDateTime,
+  formatDuration,
   formatShortDate,
   formatRiskScore,
   padNumber,

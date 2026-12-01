@@ -74,6 +74,13 @@ function validateStructure(data, inputPath) {
     );
   }
 
+  if (data.report != null && (typeof data.report !== 'object' || Array.isArray(data.report))) {
+    throw new ReportError(
+      `Malformed structure in "${inputPath}": "report" must be an object when present.`,
+      { code: 'MALFORMED_REPORT' }
+    );
+  }
+
   if (data.summary != null && (typeof data.summary !== 'object' || Array.isArray(data.summary))) {
     throw new ReportError(
       `Malformed structure in "${inputPath}": "summary" must be an object when present.`,

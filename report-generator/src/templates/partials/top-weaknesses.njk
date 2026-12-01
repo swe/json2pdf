@@ -1,0 +1,23 @@
+{% import "partials/macros.njk" as ui %}
+{% set s = vm.summary %}
+{{ ui.heading(vm.headings.top, 'h2') }}
+<div class="charts-row avoid-break">
+  <div class="chart-cell">{{ s.severityDonutSvg | safe }}</div>
+  <div class="chart-cell">
+    <div class="chart-title">Findings by Category</div>
+    {{ ui.bars(s.categoryRows) }}
+  </div>
+</div>
+
+<p>Fix the weaknesses with the greatest potential impact first:</p>
+<ol class="top-list">
+  {% for t in s.topWeaknesses %}
+  <li class="avoid-break">
+    <div class="top-head">
+      <strong>{{ t.id }}: {{ t.title }}</strong>
+      {{ ui.pill(t.severity, t.severityLabel, t.riskScoreLabel) }}
+    </div>
+    <div>{% if t.affecting %}Affecting <span class="mono">{{ t.affecting }}</span>. {% endif %}{{ t.text }}</div>
+  </li>
+  {% endfor %}
+</ol>

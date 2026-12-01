@@ -1,0 +1,52 @@
+{% import "partials/macros.njk" as ui %}
+<article class="weakness sev-{{ w.severity | severityClass }}">
+  <header class="weakness-head">
+    {{ ui.heading(w.heading, 'h3', 'weakness-title') }}
+    {{ ui.pill(w.severity, w.severityLabel, w.riskScoreLabel) }}
+  </header>
+  <div class="weakness-id">{{ w.id }}{% if w.typeLabel %} · {{ w.typeLabel }}{% endif %}{% if w.categoryLabel %} · {{ w.categoryLabel }}{% endif %}</div>
+
+  {% set facts = w.facts %}
+  {% if w.isCriticalOrHigh %}
+  <div class="callout">
+    <p>{{ w.summary or w.title }}</p>
+    {% if w.critHighShare %}<p>Remediating this weakness would address <strong>{{ w.critHighShare }}%</strong> of critical and high severity findings.</p>{% endif %}
+    {{ ui.chips(facts, 'on-tint') }}
+  </div>
+  {% else %}
+  {{ ui.chips(facts) }}
+  {% endif %}
+
+  {% if w.description or w.impact %}
+  <h4>Details</h4>
+  {% if w.description %}<p>{{ w.description }}</p>{% endif %}
+  {% if w.impact %}<p>{{ w.impact }}</p>{% endif %}
+  {{ ui.chips(w.impactTypes, 'impact') }}
+  {% endif %}
+
+  {% if w.showSolution or w.steps.length %}
+  <h4>Mitigations</h4>
+  {% if w.showSolution %}<p>{{ w.solution }}</p>{% endif %}
+  {% if w.steps.length %}
+  <ul class="bullets">{% for s in w.steps %}<li>{{ s }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% endif %}
+
+  {% if w.references.length %}
+  <h4>References</h4>
+  {{ ui.references(w.references) }}
+  {% endif %}
+
+  <h4>{{ 'Affected Asset' if w.count == 1 else 'Affected Assets' }}</h4>
+  {{ ui.assetsTable(w.assets) }}
+
+  {% if w.proofs.length %}
+  <h4>{{ 'Proof' if w.proofs.length == 1 else 'Proofs' }}</h4>
+  {{ ui.proofBlocks(w.proofs) }}
+  {% endif %}
+
+  {% if w.frameworkMappings.length %}
+  <h4>Compliance Relevance</h4>
+  {{ ui.frameworkChips(w.frameworkMappings) }}
+  {% endif %}
+</article>

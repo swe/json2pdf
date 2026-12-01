@@ -1,0 +1,52 @@
+/* Design tokens. Brand colours are overridden at render time from brand/brand.json. */
+:root {
+  --primary: #A655F7;
+  --ink: #0F172A;
+  --lilac: #E3CAFE;
+  --cobalt: #393A84;
+  --orange: #F97316;
+  --charcoal: #333332;
+
+  --text: #334155;
+  --text-strong: var(--ink);
+  --text-muted: #5B6578;
+  --border: #E5E7EB;
+  --border-soft: #EEF0F4;
+  --tint: #F4F1FB;
+  --tint-border: #E4DDF3;
+  --chip-bg: #EFE6FD;
+  --chip-text: #4C2F9E;
+  --code-bg: #F7F5FC;
+  --code-text: #2E2A6B;
+
+  --critical: #DC2626;
+  --critical-bg: #FDECEC;
+  --critical-text: #B91C1C;
+  --high: #F97316;
+  --high-bg: #FFF1E6;
+  --high-text: #C2410C;
+  --medium: #F59E0B;
+  --medium-bg: #FEF6E0;
+  --medium-text: #A15C07;
+  --low: #3B82F6;
+  --low-bg: #EAF2FF;
+  --low-text: #1D4ED8;
+  --info: #64748B;
+  --info-bg: #F1F5F9;
+  --info-text: #475569;
+
+  --radius-sm: 1.2mm;
+  --radius: 2.4mm;
+  --radius-lg: 3.4mm;
+
+  --fs-body: 9.2pt;
+  --fs-small: 8pt;
+  --fs-tiny: 7pt;
+  --fs-h1: 22pt;
+  --fs-h2: 15pt;
+  --fs-h3: 12.5pt;
+  --fs-h4: 10.5pt;
+
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}

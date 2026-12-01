@@ -1,0 +1,21 @@
+{% import "partials/macros.njk" as ui %}
+{{ ui.heading(vm.headings.assets, 'h2') }}
+<p>Discovered and assessed hosts represented in the source dataset.</p>
+<table class="rtable dense">
+  <thead>
+    <tr><th>Hostname</th><th>IP</th><th>Source</th><th>Ports</th><th>Services</th><th class="num">Findings</th><th class="right">Max severity</th></tr>
+  </thead>
+  <tbody>
+    {% for a in vm.report.appendixAssets %}
+    <tr>
+      <td class="mono wrap">{{ a.hostname }}</td>
+      <td class="mono">{{ a.ipAddress }}</td>
+      <td class="small">{{ a.source }}</td>
+      <td class="mono small">{{ a.ports }}</td>
+      <td class="wrap small">{{ a.services }}</td>
+      <td class="num">{{ a.findingCount }}</td>
+      <td class="right">{% if a.maxSeverity %}{{ ui.pill(a.maxSeverity, a.maxSeverityLabel) }}{% else %}—{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>

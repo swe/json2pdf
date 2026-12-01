@@ -1,0 +1,31 @@
+{
+  "company": "Svalbard Security",
+  "product": "Ragnarøk",
+  "productTagline": "Ragnarøk by Svalbard Security",
+  "colors": {
+    "primary": "#A655F7",
+    "ink": "#0F172A",
+    "lilac": "#E3CAFE",
+    "cobalt": "#393A84",
+    "orange": "#F97316",
+    "charcoal": "#333332",
+    "coverBandStops": ["#223784", "#303D94", "#3B429E", "#7E67DB", "#6553BF"],
+    "coverBandShade": "#15123F"
+  },
+  "assets": {
+    "logoOnDark": "assets/logo-two-line-white.svg",
+    "logoOnLight": "assets/logo-one-line-color.svg",
+    "mark": "assets/icon.svg",
+    "coverArt": "assets/cover-wave.jpg"
+  },
+  "contacts": [
+    { "label": "Website", "value": "svalbard.ca", "url": "https://svalbard.ca" },
+    { "label": "Ragnarøk", "value": "ragnarok.svalbard.ca", "url": "https://ragnarok.svalbard.ca/" },
+    { "label": "Email", "value": "info@svalbard.ca", "url": "mailto:info@svalbard.ca" },
+    { "label": "LinkedIn", "value": "wearesvalbard", "url": "https://www.linkedin.com/company/wearesvalbard/" },
+    { "label": "X", "value": "@wearesvalbard", "url": "https://x.com/wearesvalbard" },
+    { "label": "Instagram", "value": "@wearesvalbard", "url": "https://instagram.com/wearesvalbard" }
+  ],
+  "confidentiality": "This document contains confidential security information, including details of vulnerabilities and potentially exposed credentials. It is intended solely for {client} and must not be distributed to third parties without the written consent of Svalbard Security. Handle, store, and share it on a need-to-know basis.",
+  "footerLabel": "Ragnarøk by Svalbard Security · Confidential"
+}

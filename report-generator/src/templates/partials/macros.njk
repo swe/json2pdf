@@ -1,0 +1,131 @@
+{% macro pill(severity, label, score=null) %}
+<span class="pill sev-{{ severity | severityClass }}">{{ 'INFO' if (severity | severityClass) == 'info' else label | upper }}{% if score !== null and score !== undefined %} {{ score }}{% endif %}</span>
+{%- endmacro %}
+
+{% macro heading(entry, tag='h2', cls='') %}
+{% if entry %}
+<{{ tag }} id="{{ entry.id }}" class="heading heading-l{{ entry.level }} {{ cls }}">{% if entry.number %}<span class="heading-num">{{ entry.number }}{% if entry.level == 1 %}.{% endif %}</span> {% endif %}{{ entry.title }}</{{ tag }}>
+{% endif %}
+{%- endmacro %}
+
+{% macro icon(name) %}
+{% if name == 'bug' %}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7a4 4 0 1 1 8 0v1H8V7Z" fill="currentColor"/><path d="M6 10h12v4a6 6 0 0 1-12 0v-4Z" fill="currentColor"/><path d="M3 12h3M18 12h3M4 7l3 2M20 7l-3 2M4 18l3-2M20 18l-3-2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+{% elif name == 'shield' %}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" fill="currentColor"/><path d="M12 7v6M12 16v.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+{% elif name == 'server' %}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2" fill="currentColor"/><rect x="3" y="14" width="18" height="7" rx="2" fill="currentColor"/><circle cx="7" cy="6.5" r="1.2" fill="#fff"/><circle cx="7" cy="17.5" r="1.2" fill="#fff"/></svg>
+{% elif name == 'key' %}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="5" fill="currentColor"/><circle cx="7" cy="7" r="1.6" fill="#fff"/><path d="m11 11 9 9M16 16l2-2M18.5 18.5l2-2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+{% elif name == 'globe' %}
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+{% elif name == 'external' %}
+<svg class="icon-inline" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{% endif %}
+{%- endmacro %}
+
+{% macro chips(list, cls='') %}
+{% if list and list.length %}
+<div class="chips {{ cls }}">{% for c in list %}<span class="chip">{{ c }}</span>{% endfor %}</div>
+{% endif %}
+{%- endmacro %}
+
+{% macro metaCard(items) %}
+<div class="meta-card">
+  {% for item in items %}
+  <div class="meta-item">
+    <span class="meta-label">{{ item.label }}</span>
+    <span class="meta-value{% if item.mono %} mono{% endif %}">{{ item.value }}</span>
+  </div>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro kpiTiles(tiles) %}
+<div class="kpi-tiles">
+  {% for t in tiles %}
+  <div class="kpi-tile{% if t.accent %} accent{% endif %}">
+    <div class="kpi-top">{{ icon(t.icon) }}<span class="kpi-value">{{ t.value }}</span></div>
+    <div class="kpi-label">{{ t.label }}</div>
+  </div>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro bars(rows) %}
+<div class="hbars">
+  {% for row in rows %}
+  <div class="hbar">
+    <div class="hbar-label">{{ row.label }}</div>
+    <div class="hbar-track"><div class="hbar-fill" style="width: {{ row.barWidth }}%;"></div></div>
+    <div class="hbar-count">{{ row.count }}</div>
+  </div>
+  {% endfor %}
+</div>
+{%- endmacro %}
+
+{% macro references(refs) %}
+{% if refs and refs.length %}
+<ul class="ref-list">
+  {% for r in refs %}
+  <li>{% if r.href %}<a href="{{ r.href }}">{{ r.title }} {{ icon('external') }}</a>{% else %}{{ r.title }}{% endif %}</li>
+  {% endfor %}
+</ul>
+{% endif %}
+{%- endmacro %}
+
+{% macro assetsTable(rows) %}
+<table class="rtable assets-table">
+  <thead>
+    <tr><th>Asset</th><th>IP</th><th>Service</th><th>Location</th><th class="right">Severity</th></tr>
+  </thead>
+  <tbody>
+    {% for a in rows %}
+    <tr>
+      <td class="mono wrap-word">{{ a.asset }}</td>
+      <td class="mono nowrap">{{ a.ipAddress or '—' }}</td>
+      <td class="nowrap">{{ a.service or '—' }}</td>
+      <td class="mono wrap small">{{ a.location or '—' }}</td>
+      <td class="right">{{ pill(a.severity, a.severityLabel, a.riskScoreLabel) }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{%- endmacro %}
+
+{% macro proofBlocks(proofs) %}
+{% for p in proofs %}
+<div class="proof">
+  <p class="proof-intro">Evidence against <strong class="mono">{{ p.asset.location or p.asset.asset }}</strong>{% if p.asset.findingId %} <span class="muted">({{ p.asset.findingId }})</span>{% endif %}</p>
+  {% if p.evidence.summary %}<p class="proof-summary">{{ p.evidence.summary }}</p>{% endif %}
+  {% if p.evidence.extractedResults.length or p.evidence.matchedAt or p.evidence.assessmentMethods.length %}
+  <div class="code-block">
+    {%- if p.evidence.matchedAt %}<div><span class="code-k">matched at</span> {{ p.evidence.matchedAt }}</div>{% endif -%}
+    {%- for item in p.evidence.extractedResults %}<div><span class="code-k">extracted</span> {{ item }}</div>{% endfor -%}
+    {%- if p.evidence.assessmentMethods.length %}<div><span class="code-k">method</span> {{ p.evidence.assessmentMethods | join(', ') }}</div>{% endif -%}
+  </div>
+  {% endif %}
+  {% for h in p.evidence.http %}
+  <div class="code-block http">
+    {%- if h.title or h.timestampLabel %}<div class="code-title">{{ h.title }}{% if h.timestampLabel %} <span class="code-time">{{ h.timestampLabel }}</span>{% endif %}</div>{% endif -%}
+    {%- if h.command %}<div class="code-section">$ {{ h.command }}</div>{% endif -%}
+    {%- if h.request %}<div class="code-label">Request</div><pre>{{ h.request }}</pre>{% endif -%}
+    {%- if h.response %}<div class="code-label">Response</div><pre>{{ h.response }}</pre>{% endif -%}
+  </div>
+  {% endfor %}
+</div>
+{% endfor %}
+{%- endmacro %}
+
+{% macro frameworkChips(mappings) %}
+{% if mappings and mappings.length %}
+<div class="fw-chips">
+  {% for fw in mappings %}
+  <div class="fw-row">
+    <span class="fw-name">{{ fw.name }}</span>
+    <span class="chips inline">{% for c in fw.controls %}<span class="chip subtle">{{ c.id }}{% if c.name %} · {{ c.name }}{% endif %}</span>{% endfor %}</span>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+{%- endmacro %}

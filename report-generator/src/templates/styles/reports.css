@@ -1,0 +1,31 @@
+/* ---------- Executive summary ---------- */
+.doc-executive h2.heading:first-child { margin-top: 0; }
+
+/* ---------- Full report ---------- */
+.doc-full .weakness { margin-top: 2mm; }
+.doc-full .weakness + .weakness {
+  margin-top: 9mm;
+  border-top: 0.6pt solid var(--border);
+  padding-top: 7mm;
+}
+.doc-full .weakness-head,
+.doc-full .weakness-id,
+.doc-full .weakness .callout { break-after: avoid; }
+
+/* ---------- Fix actions ---------- */
+.doc-fixes .fix-card { margin-top: 8mm; }
+.doc-fixes .fix-card.page-start { margin-top: 0; }
+.doc-fixes .fix-card:not(.page-start) { border-top: 0.6pt solid var(--border); padding-top: 6mm; break-inside: avoid; }
+.doc-fixes .fix-card h2.heading { font-size: var(--fs-h3); margin: 0; }
+.fix-meta {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5mm;
+  background: var(--tint);
+  border-radius: var(--radius);
+  padding: 3mm 4mm;
+  margin: 4mm 0 1mm;
+  font-size: 8.4pt;
+  break-inside: avoid;
+}
+.fix-meta .meta-label { display: block; margin-bottom: 0.6mm; }

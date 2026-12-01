@@ -1,0 +1,33 @@
+{% set c = vm.cover %}
+<section class="cover" aria-label="Cover">
+  <div class="cover-top">
+    <div class="cover-kicker">{{ c.kicker }}</div>
+    <h1 class="cover-title">{{ c.title }}</h1>
+    <div class="cover-subtitle">{{ c.subtitle }}</div>
+    <div class="cover-lines">
+      {% for line in c.lines %}<div>{{ line }}</div>{% endfor %}
+    </div>
+  </div>
+
+  {% if c.coverArt %}<img class="cover-art" src="{{ c.coverArt }}" alt="" />{% endif %}
+
+  <div class="cover-band{% if c.coverArt %} has-art{% endif %}"{% if c.coverArt %} style="--cover-art: url('{{ c.coverArt }}')"{% endif %}>
+    <div class="cover-band-row">
+      {% if c.logo %}<img class="cover-logo" src="{{ c.logo }}" alt="{{ vm.brand.company }}" />{% else %}<div class="cover-logo-text">{{ vm.brand.company }}</div>{% endif %}
+      {% if c.contacts.length %}
+      <table class="cover-contacts">
+        {% for ct in c.contacts %}
+        <tr>
+          <th>{{ ct.label }}</th>
+          <td>{% if ct.href %}<a href="{{ ct.href }}">{{ ct.value }}</a>{% else %}{{ ct.value }}{% endif %}</td>
+        </tr>
+        {% endfor %}
+      </table>
+      {% endif %}
+    </div>
+    <hr class="cover-rule" />
+    {% if c.confidentiality %}
+    <p class="cover-note"><strong>Confidential.</strong> {{ c.confidentiality }}</p>
+    {% endif %}
+  </div>
+</section>

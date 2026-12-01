@@ -1,0 +1,39 @@
+{% import "partials/macros.njk" as ui %}
+{% set r = vm.report %}
+{{ ui.heading(vm.headings.scope, 'h2') }}
+<p>Externally observable assets and services represented in this assessment{% if r.subdomains.methods.length %}, discovered through {{ r.subdomains.methods | join(', ') }}{% endif %}.</p>
+
+{% if r.metadata.domain and r.subdomains.hosts.length %}
+<div class="scope-diagram avoid-break">
+  <div class="scope-root mono">{{ r.metadata.domain }}</div>
+  <div class="scope-hosts">
+    {% for h in r.subdomains.hosts %}
+    <div class="scope-host">
+      <span class="mono strong">{{ h.hostname }}</span>
+      {% if h.ipAddress %}<span class="mono muted">{{ h.ipAddress }}</span>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
+
+{% set assetsWithFindings = vm.assetsWithFindings %}
+{% if assetsWithFindings.length %}
+<table class="rtable">
+  <thead>
+    <tr><th>Host</th><th>IP</th><th class="num">Findings</th><th class="num">Critical</th><th class="num">High</th><th class="right">Max severity</th></tr>
+  </thead>
+  <tbody>
+    {% for a in assetsWithFindings %}
+    <tr>
+      <td class="mono wrap">{{ a.hostname }}</td>
+      <td class="mono">{{ a.ipAddress or '—' }}</td>
+      <td class="num">{{ a.findingCount }}</td>
+      <td class="num">{{ a.severityCounts.critical }}</td>
+      <td class="num">{{ a.severityCounts.high }}</td>
+      <td class="right">{% if a.maxSeverity %}{{ ui.pill(a.maxSeverity, a.maxSeverityLabel) }}{% else %}—{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}

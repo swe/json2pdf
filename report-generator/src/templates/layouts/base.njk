@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>{{ vm.meta.documentTitle }} — {{ vm.docTitle }}{% if vm.meta.client %} — {{ vm.meta.client }}{% endif %}</title>
+  <style>{{ css | safe }}</style>
+</head>
+<body class="doc doc-{{ vm.kind }}">
+{% include "partials/cover.njk" %}
+{% block content %}{% endblock %}
+</body>
+</html>

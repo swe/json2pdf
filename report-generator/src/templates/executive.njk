@@ -1,0 +1,18 @@
+{% extends "layouts/base.njk" %}
+{% import "partials/macros.njk" as ui %}
+
+{% block content %}
+<main class="body page-start">
+  {% include "partials/summary-overview.njk" %}
+  {% include "partials/top-weaknesses.njk" %}
+  {% include "partials/identities.njk" %}
+
+  {{ ui.heading(vm.headings.plan, 'h2') }}
+  <p class="keep-next">Findings grouped by suggested owner, ordered by critical and high severity counts. The Fix Actions report has step-by-step remediation for every weakness.</p>
+  {% include "partials/owner-plan.njk" %}
+
+  {% if vm.summary.assessmentBasis %}
+  <div class="note-box"><strong>Assessment basis.</strong> {{ vm.summary.assessmentBasis }}</div>
+  {% endif %}
+</main>
+{% endblock %}

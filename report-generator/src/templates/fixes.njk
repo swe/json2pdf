@@ -1,0 +1,21 @@
+{% extends "layouts/base.njk" %}
+{% import "partials/macros.njk" as ui %}
+
+{% block content %}
+{% include "partials/toc.njk" %}
+
+<main class="body">
+  <section class="chapter page-start">
+    {{ ui.heading(vm.headings.plan, 'h1') }}
+    <p>This report lists every weakness found during the assessment with the actions needed to fix it, ordered by severity. Start with the owners and weaknesses at the top of this table.</p>
+    {% include "partials/owner-plan.njk" %}
+    <div class="note-box">Critical and high severity weaknesses start on their own page so they can be handed to the responsible team directly. After applying a fix, use the validation step on each card to confirm it, then request a re-scan.</div>
+  </section>
+
+  {% for g in vm.severityGroups %}
+    {% for w in g.items %}
+      {% include "partials/fix-card.njk" %}
+    {% endfor %}
+  {% endfor %}
+</main>
+{% endblock %}

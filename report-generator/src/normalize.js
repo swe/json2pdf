@@ -12,8 +12,79 @@ const {
   formatRiskScore,
   humanizeCategory,
   sanitizeUrl,
-  titleCaseAssessmentType
+  titleCaseAssessmentType,
+  formatDateTime,
+  formatDuration
 } = require('./helpers');
+
+const EXPOSURE_LEVELS = ['critical', 'high', 'medium', 'low'];
+
+// OWASP Top 10 (2021) category pages; IDs outside this list are shown unlinked.
+const OWASP_2021_SLUGS = {
+  A01: 'A01_2021-Broken_Access_Control',
+  A02: 'A02_2021-Cryptographic_Failures',
+  A03: 'A03_2021-Injection',
+  A04: 'A04_2021-Insecure_Design',
+  A05: 'A05_2021-Security_Misconfiguration',
+  A06: 'A06_2021-Vulnerable_and_Outdated_Components',
+  A07: 'A07_2021-Identification_and_Authentication_Failures',
+  A08: 'A08_2021-Software_and_Data_Integrity_Failures',
+  A09: 'A09_2021-Security_Logging_and_Monitoring_Failures',
+  A10: 'A10_2021-Server-Side_Request_Forgery_%28SSRF%29'
+};
+
+function normalizeReference(ref) {
+  if (!isPresent(ref)) return null;
+  if (typeof ref === 'string') {
+    const href = sanitizeUrl(ref);
+    return { title: ref, url: href, href };
+  }
+  const title = safeText(ref.title || ref.name || ref.url || '');
+  const href = sanitizeUrl(ref.url);
+  if (!title && !href) return null;
+  return { title: title || ref.url, url: href ? safeText(ref.url) : null, href };
+}
+
+function classificationReferences(cwe, owasp, cve) {
+  const refs = [];
+  for (const item of cwe) {
+    const num = String(item.id || '').replace(/^CWE-/i, '');
+    if (!/^\d+$/.test(num)) continue;
+    const href = `https://cwe.mitre.org/data/definitions/${num}.html`;
+    refs.push({ title: `CWE-${num}${item.name ? `: ${item.name}` : ''}`, url: href, href });
+  }
+  for (const item of owasp) {
+    const m = /^(A\d{2}):2021$/.exec(String(item.id || ''));
+    if (!m || !OWASP_2021_SLUGS[m[1]]) continue;
+    const href = `https://owasp.org/Top10/${OWASP_2021_SLUGS[m[1]]}/`;
+    refs.push({ title: `OWASP ${item.id}${item.name ? `: ${item.name}` : ''}`, url: href, href });
+  }
+  for (const item of cve) {
+    const id = String(item.id || '');
+    if (!/^CVE-\d{4}-\d+$/i.test(id)) continue;
+    const href = `https://nvd.nist.gov/vuln/detail/${id.toUpperCase()}`;
+    refs.push({ title: `${id.toUpperCase()}${item.name ? `: ${item.name}` : ''}`, url: href, href });
+  }
+  return refs;
+}
+
+function normalizeHttpEvidence(list) {
+  return asArray(list)
+    .map((h) => {
+      if (!isPresent(h) || typeof h !== 'object') return null;
+      const request = safeText(h.request || '');
+      const response = safeText(h.response || '');
+      if (!request && !response) return null;
+      return {
+        title: safeText(h.title || ''),
+        timestampLabel: formatDateTime(h.timestamp),
+        command: safeText(h.command || ''),
+        request,
+        response
+      };
+    })
+    .filter(Boolean);
+}
 
 function classificationItems(list) {
   return asArray(list)
@@ -104,15 +175,29 @@ function normalizeFinding(raw, index, frameworksMeta) {
   const assessmentMethods = asArray(evidence.assessmentMethod)
     .map((s) => safeText(s))
     .filter(Boolean);
-  const references = asArray(remediation.references)
+  const tags = asArray(classification.tags).map((s) => safeText(s)).filter(Boolean);
+  const impactTypes = asArray(classification.impactTypes)
     .map((s) => safeText(s))
     .filter(Boolean);
-  const tags = asArray(classification.tags).map((s) => safeText(s)).filter(Boolean);
 
   const cve = classificationItems(classification.cve);
   const cwe = classificationItems(classification.cwe);
   const owasp = classificationItems(classification.owasp);
   const wasc = classificationItems(classification.wasc);
+
+  const references = [];
+  const seenRefs = new Set();
+  for (const ref of [
+    ...classificationReferences(cwe, owasp, cve),
+    ...asArray(remediation.references).map(normalizeReference)
+  ]) {
+    if (!ref) continue;
+    const key = ref.href || ref.title;
+    if (seenRefs.has(key)) continue;
+    seenRefs.add(key);
+    references.push(ref);
+  }
+  const http = normalizeHttpEvidence(evidence.http);
   const frameworkMappings = normalizeFrameworkMappings(
     classification.frameworkMappings,
     frameworksMeta
@@ -165,7 +250,7 @@ function normalizeFinding(raw, index, frameworksMeta) {
     isPresent(evidence.parameter) ||
     extractedResults.length > 0 ||
     assessmentMethods.length > 0 ||
-    asArray(evidence.http).length > 0;
+    http.length > 0;
 
   const hasRemediation =
     isPresent(remediation.solution) ||
@@ -190,6 +275,9 @@ function normalizeFinding(raw, index, frameworksMeta) {
     sourceIndex: index,
     number: index + 1,
     title: safeText(r.title || source.findingId || `Finding ${index + 1}`),
+    weaknessId: safeText(r.weaknessId || ''),
+    weaknessType: safeText(r.weaknessType || ''),
+    weaknessTypeLabel: formatStatus(r.weaknessType),
     summary: safeText(r.summary || ''),
     description: safeText(r.description || ''),
     impact: safeText(r.impact || ''),
@@ -231,7 +319,7 @@ function normalizeFinding(raw, index, frameworksMeta) {
       parameter: safeText(evidence.parameter || ''),
       extractedResults,
       assessmentMethods,
-      http: asArray(evidence.http),
+      http,
       hasEvidence
     },
     remediation: {
@@ -249,6 +337,7 @@ function normalizeFinding(raw, index, frameworksMeta) {
       owasp,
       wasc,
       tags,
+      impactTypes,
       frameworkMappings,
       hasClassification
     },
@@ -267,6 +356,7 @@ function normalizeFinding(raw, index, frameworksMeta) {
       updatedAt: timestamps.updatedAt || null,
       resolvedAt: timestamps.resolvedAt || null
     },
+    firstSeenLabel: formatDateTime(timestamps.firstSeenAt),
     metadata,
     metaRows,
     isCriticalOrHigh: severity === 'critical' || severity === 'high',
@@ -409,12 +499,32 @@ function normalize(raw, options = {}) {
   const subdomains = normalizeSubdomains(raw.subdomains);
   const darkWeb = normalizeDarkWeb(raw.darkWeb);
 
-  const domainFromCli = safeText(options.domain || '');
+  const reportBlock = raw.report && typeof raw.report === 'object' ? raw.report : {};
+  const reportScope = reportBlock.scope || {};
+  const reportClient = reportBlock.client || {};
+
   const domain =
-    domainFromCli ||
+    safeText(options.domain || '') ||
+    safeText(reportScope.domain || '') ||
     subdomains.target ||
     darkWeb.query ||
     '';
+
+  const startedAt = isPresent(reportBlock.startedAt) ? new Date(reportBlock.startedAt) : null;
+  const completedAt = isPresent(reportBlock.completedAt) ? new Date(reportBlock.completedAt) : null;
+  let durationSeconds = isPresent(reportBlock.durationSeconds)
+    ? Number(reportBlock.durationSeconds)
+    : null;
+  if (
+    durationSeconds === null &&
+    startedAt && completedAt &&
+    !Number.isNaN(startedAt.getTime()) && !Number.isNaN(completedAt.getTime())
+  ) {
+    durationSeconds = Math.round((completedAt - startedAt) / 1000);
+  }
+
+  const exposureLevelRaw = String(summary.exposureLevel || '').toLowerCase();
+  const exposureLevel = EXPOSURE_LEVELS.includes(exposureLevelRaw) ? exposureLevelRaw : null;
 
   const scanIds = [
     ...new Set(findings.map((f) => f.source.scanId).filter(Boolean))
@@ -437,7 +547,9 @@ function normalize(raw, options = {}) {
     .filter((d) => !Number.isNaN(d.getTime()))
     .sort((a, b) => a - b);
 
-  const scanDate = scanDates.length ? scanDates[scanDates.length - 1] : null;
+  const validCompleted =
+    completedAt && !Number.isNaN(completedAt.getTime()) ? completedAt : null;
+  const scanDate = validCompleted || (scanDates.length ? scanDates[scanDates.length - 1] : null);
 
   return {
     metadata: {
@@ -446,8 +558,20 @@ function normalize(raw, options = {}) {
       assessmentType: safeText(raw.agent?.assessmentType || ''),
       assessmentTypeLabel: titleCaseAssessmentType(raw.agent?.assessmentType),
       brand: 'Ragnarøk',
-      documentTitle: safeText(options.title || 'External Security Assessment'),
-      client: safeText(options.client || ''),
+      documentTitle: safeText(
+        options.title || reportBlock.title || 'External Security Assessment'
+      ),
+      assessmentName: safeText(reportBlock.assessmentName || ''),
+      client: safeText(options.client || reportClient.name || ''),
+      initiatedBy: safeText(reportBlock.initiatedBy || ''),
+      startedAtLabel: formatDateTime(reportBlock.startedAt),
+      completedAtLabel: formatDateTime(reportBlock.completedAt),
+      durationLabel: formatDuration(durationSeconds),
+      hostsAssessed: isPresent(reportScope.hostsAssessed)
+        ? Number(reportScope.hostsAssessed)
+        : null,
+      exposureLevel,
+      exposureRationale: safeText(summary.exposureRationale || ''),
       domain,
       reportDate: reportDateValid || generatedAt,
       reportDateLabel: formatDate(reportDateValid || generatedAt),

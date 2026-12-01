@@ -1,0 +1,34 @@
+{% import "partials/macros.njk" as ui %}
+{% set r = vm.report %}
+{{ ui.heading(vm.headings.methodology, 'h2') }}
+
+<h3 class="sub-heading">Methodology</h3>
+<p>
+  This report reflects an <strong>{{ r.metadata.assessmentTypeLabel }}</strong> performed with {{ vm.brand.productTagline }}.
+  {% if r.methodology.assessmentBasis %}{{ r.methodology.assessmentBasis }}{% else %}Testing was limited to unauthenticated external observations present in the source dataset.{% endif %}
+</p>
+{% if r.methodology.methods.length %}
+<p><strong>Techniques evidenced in this dataset:</strong></p>
+<ul class="bullets columns">
+  {% for m in r.methodology.methods %}<li>{{ m.label }}</li>{% endfor %}
+</ul>
+{% endif %}
+<p class="small muted">Authenticated testing, exploitation, or internal control effectiveness testing is not claimed unless explicitly present in the source data.</p>
+
+<h3 class="sub-heading">Disclaimer</h3>
+{% if r.metadata.summaryNote %}<p>{{ r.metadata.summaryNote }}</p>{% endif %}
+<ul class="bullets">
+  <li>Findings may represent externally observable conditions and may require organizational context to interpret fully.</li>
+  <li>Framework mappings indicate relevance only and are not automatic audit conclusions, nonconformities, or exceptions.</li>
+  <li>Dark-web observations do not automatically prove an active breach or credential validity.</li>
+  <li>This report reflects data available at scan time{% if r.metadata.scanDateLabel %} ({{ r.metadata.scanDateLabel }}){% endif %} and was generated on {{ r.metadata.generatedAtLabel }}.</li>
+  <li>This document is confidential and intended solely for {{ r.metadata.client or 'the named recipient organization' }}.</li>
+</ul>
+
+<div class="doc-sign">
+  <div>
+    <div class="strong">{{ vm.brand.company }}</div>
+    <div class="tiny muted">Schema {{ r.metadata.schemaVersion or 'n/a' }}{% if r.metadata.scanId %} · <span class="mono">{{ r.metadata.scanId }}</span>{% endif %}</div>
+  </div>
+  {% if vm.brand.assets.logoOnLight %}<img class="sign-logo" src="{{ vm.brand.assets.logoOnLight }}" alt="{{ vm.brand.company }}" />{% endif %}
+</div>

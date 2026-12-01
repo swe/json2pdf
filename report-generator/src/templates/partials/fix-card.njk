@@ -1,0 +1,35 @@
+{% import "partials/macros.njk" as ui %}
+<article class="fix-card sev-{{ w.severity | severityClass }}{% if w.isCriticalOrHigh %} page-start{% endif %}">
+  <header class="weakness-head">
+    {{ ui.heading(w.heading, 'h2', 'weakness-title') }}
+    {{ ui.pill(w.severity, w.severityLabel, w.riskScoreLabel) }}
+  </header>
+  <div class="weakness-id">{{ w.id }}{% if w.categoryLabel %} · {{ w.categoryLabel }}{% endif %}</div>
+
+  <h4>{{ 'Affected Asset' if w.count == 1 else 'Affected Assets' }}</h4>
+  <ul class="bullets">
+    {% for a in w.assets %}
+    <li><span class="mono">{{ a.asset }}</span>{% if a.location %} <span class="muted">(<span class="mono">{{ a.location }}</span>)</span>{% elif a.service %} <span class="muted">({{ a.service }})</span>{% endif %}</li>
+    {% endfor %}
+  </ul>
+
+  {% if w.showSolution or w.steps.length %}
+  <h4>Mitigations</h4>
+  {% if w.showSolution %}<p>{{ w.solution }}</p>{% endif %}
+  {% if w.steps.length %}
+  <ol class="steps">{% for s in w.steps %}<li>{{ s }}</li>{% endfor %}</ol>
+  {% endif %}
+  {% endif %}
+
+  {% if w.owner or w.validation %}
+  <div class="fix-meta">
+    {% if w.owner %}<div><span class="meta-label">Suggested owner</span><div>{{ w.owner }}</div></div>{% endif %}
+    {% if w.validation %}<div><span class="meta-label">How to validate the fix</span><div>{{ w.validation }}</div></div>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if w.references.length %}
+  <h4>References</h4>
+  {{ ui.references(w.references) }}
+  {% endif %}
+</article>
